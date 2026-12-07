@@ -1,4 +1,5 @@
-# Publishes the HTML dashboard (dashboards/site) to GitHub Pages.
+# Publishes the HTML dashboard (dashboards/site) to the gh-pages branch, which GitHub Pages serves at
+# https://dushyanttvaishnaw-cell.github.io/retail-data-platform/
 name: dashboard-pages
 
 on:
@@ -8,25 +9,24 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dashboards/site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Push dashboards/site to gh-pages
+        run: |
+          cd dashboards/site
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "Dushyant Vaishnaw"
+          git config user.email "dushyanttvaishnaw@gmail.com"
+          git add -A
+          git commit -q -m "Publish dashboard from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" gh-pages
