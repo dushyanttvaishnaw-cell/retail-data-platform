@@ -1,0 +1,43 @@
+{
+ "carrier": "UPS",
+ "exported_at": "2025-01-28T23:00:00Z",
+ "date_format": "iso",
+ "shipments": [
+  {
+   "tracking_number": "UP2287498231",
+   "order_id": "SO-0012837",
+   "origin_warehouse": "WH01",
+   "shipped_at": "2025-01-29T07:33:51Z",
+   "promised_date": "2025-01-31",
+   "delivered_at": "2025-01-30T07:33:51Z",
+   "status": "delivered",
+   "destination": {
+    "city": "New York",
+    "state": "NY"
+   },
+   "cost": {
+    "amount": 25.65,
+    "currency": "USD"
+   },
+   "weight_kg": 17.05
+  },
+  {
+   "tracking_number": "UP9233979019",
+   "order_id": "SO-0014869",
+   "origin_warehouse": "WH01",
+   "shipped_at": "2025-01-23T04:49:38Z",
+   "promised_date": "2025-01-25",
+   "delivered_at": "2025-01-24T10:49:38Z",
+   "status": "delivered",
+   "destination": {
+    "city": "Dallas",
+    "state": "TX"
+   },
+   "cost": {
+    "amount": 20.59,
+    "currency": "USD"
+   },
+   "weight_kg": 20.67
+  }
+ ]
+}

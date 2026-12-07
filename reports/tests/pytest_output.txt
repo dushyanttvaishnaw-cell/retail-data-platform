@@ -1,0 +1,3 @@
+..........................                                               [100%]
+- generated xml file: /home/claude/retail-data-platform/reports/tests/junit.xml -
+26 passed in 54.74s

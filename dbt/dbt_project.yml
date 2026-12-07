@@ -1,0 +1,40 @@
+name: retail_dw
+version: "1.0.0"
+config-version: 2
+profile: retail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  retail_dw:
+    staging:
+      +schema: staging
+      +materialized: "{{ var('staging_materialization', 'table') }}"   # 'view' only for the benchmark comparison
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    quarantine:
+      +schema: quarantine
+      +materialized: table   # tables, not views: a view would be dropped (CASCADE) whenever staging is rebuilt
+    marts:
+      +schema: marts
+      +materialized: table
+    reporting:
+      +schema: reporting
+      +materialized: table   # BI reads these; tables stay available while upstream layers rebuild
+
+seeds:
+  retail_dw:
+    +schema: reference
+    warehouses:
+      +column_types: {warehouse_code: text, warehouse_name: text, city: text, state: text, region: text}
+    fx_rates:
+      +column_types: {rate_month: date, currency: text, usd_per_unit: "numeric(12,6)"}
+    category_codes:
+      +column_types: {sku_prefix: text, category: text}

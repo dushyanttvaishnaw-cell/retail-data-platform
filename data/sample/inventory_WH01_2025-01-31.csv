@@ -1,0 +1,4 @@
+snapshot_date,warehouse_code,sku,qty_on_hand,qty_reserved,reorder_point,unit_cost
+2025-01-31,WH01,EL-02479,231,16,80,31.11
+2025-01-31,WH01,SO-02127,131,12,60,17.35
+2025-01-31,WH01,SO-00129,158,4,80,36.68

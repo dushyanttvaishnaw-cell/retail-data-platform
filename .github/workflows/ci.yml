@@ -1,0 +1,72 @@
+# Runs the whole platform in the cloud on every push: PostgreSQL service, all 5 Airflow DAGs
+# twice (initial + incremental), the failure/recovery demo, dbt tests, DQ checks and pytest.
+name: pipeline-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      WAREHOUSE_HOST: localhost
+      DBT_BIN: ${{ github.workspace }}/.dbt-venv/bin/dbt
+      AIRFLOW_HOME: ${{ github.workspace }}/.airflow
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Create warehouse role and databases
+        env: { PGPASSWORD: postgres }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client > /dev/null
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f warehouse/ddl/00_bootstrap.sql
+          python - <<'PY'
+          import shutil; shutil.copy(".env.example", ".env")
+          PY
+
+      - name: Install Airflow and pipeline libraries
+        run: |
+          pip install -r requirements-airflow.txt \
+            -c https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+
+      - name: Install dbt (separate virtual environment)
+        run: |
+          python -m venv .dbt-venv
+          .dbt-venv/bin/pip install -r requirements-dbt.txt
+
+      - name: Initialise warehouse schemas
+        run: python -m scripts.init_warehouse
+
+      - name: Run the full pipeline through Airflow, then the tests
+        run: bash scripts/full_demo.sh
+
+      - name: Show data quality and monitoring reports
+        if: always()
+        run: |
+          cat reports/dq/dq_report_latest.md || true
+          head -40 reports/monitoring/monitoring_report.md || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pipeline-reports
+          path: |
+            reports/
+            dashboards/site/data/dashboard_data.json

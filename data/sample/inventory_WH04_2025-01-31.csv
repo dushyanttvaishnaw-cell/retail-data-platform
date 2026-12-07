@@ -1,0 +1,4 @@
+snapshot_date,warehouse_code,sku,qty_on_hand,qty_reserved,reorder_point,unit_cost
+20250131,WH04,SO-04317,132,23,60,34.17
+20250131,WH04,BE-01126,282,6,60,32.28
+20250131,WH04,TY-04919,343,2,25,60.99

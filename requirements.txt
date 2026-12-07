@@ -1,0 +1,9 @@
+# Pipeline (Python 3.11). Versions match Airflow 2.10.5's official constraints file:
+# https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+pandas==2.1.4
+SQLAlchemy==1.4.54
+psycopg2-binary==2.9.10
+openpyxl==3.1.5
+requests==2.32.3
+Flask==2.2.5
+pytest==8.3.4

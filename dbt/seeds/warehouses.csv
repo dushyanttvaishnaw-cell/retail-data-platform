@@ -1,0 +1,7 @@
+warehouse_code,warehouse_name,city,state,region
+WH01,Atlanta DC,Atlanta,GA,Southeast
+WH02,Dallas DC,Dallas,TX,South
+WH03,Chicago DC,Chicago,IL,Midwest
+WH04,Newark DC,Newark,NJ,Northeast
+WH05,Ontario DC,Ontario,CA,West
+WH06,Kent DC,Kent,WA,West

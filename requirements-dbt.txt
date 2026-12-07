@@ -1,0 +1,3 @@
+# dbt runs in its own virtual environment so its dependencies never clash with Airflow's.
+dbt-core==1.9.11
+dbt-postgres==1.9.1

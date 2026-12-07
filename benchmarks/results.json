@@ -1,0 +1,245 @@
+{
+  "started_at": "2026-12-07T00:56:54+00:00",
+  "machine": {
+    "python": "3.11.15",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "cpus": 2,
+    "postgres": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+  },
+  "repeat": 3,
+  "raw_load_insert_vs_copy": {
+    "insert": {
+      "median_s": 1.9798,
+      "min_s": 1.7441,
+      "max_s": 2.1016,
+      "runs": [
+        2.1016,
+        1.9798,
+        1.7441
+      ],
+      "records": 18872,
+      "records_per_minute": 571937
+    },
+    "copy": {
+      "median_s": 0.2596,
+      "min_s": 0.2298,
+      "max_s": 0.2712,
+      "runs": [
+        0.2596,
+        0.2298,
+        0.2712
+      ],
+      "records": 18872,
+      "records_per_minute": 4361787
+    },
+    "speedup_x": 7.6
+  },
+  "api_page_size": {
+    "page_size_100": {
+      "median_s": 9.4506,
+      "min_s": 8.6139,
+      "max_s": 9.4614,
+      "runs": [
+        8.6139,
+        9.4614,
+        9.4506
+      ],
+      "docs": 18897,
+      "api_calls": 430,
+      "rate_limited": 241,
+      "docs_per_minute": 119973
+    },
+    "page_size_500": {
+      "median_s": 1.8653,
+      "min_s": 0.9574,
+      "max_s": 1.9888,
+      "runs": [
+        0.9574,
+        1.8653,
+        1.9888
+      ],
+      "docs": 18897,
+      "api_calls": 84,
+      "rate_limited": 46,
+      "docs_per_minute": 607849
+    },
+    "page_size_1000": {
+      "median_s": 0.67,
+      "min_s": 0.2488,
+      "max_s": 0.9704,
+      "runs": [
+        0.2488,
+        0.67,
+        0.9704
+      ],
+      "docs": 18897,
+      "api_calls": 46,
+      "rate_limited": 27,
+      "docs_per_minute": 1692269
+    },
+    "rate_limit_per_sec": 20
+  },
+  "ingestion_runs": {
+    "drop_1_initial": {
+      "seconds": 2.85,
+      "records_loaded": 67160,
+      "records_rejected": 25,
+      "records_per_minute": 1415370,
+      "status": "success"
+    },
+    "drop_2_incremental": {
+      "seconds": 0.8,
+      "records_loaded": 6651,
+      "records_rejected": 0,
+      "records_per_minute": 497184,
+      "status": "success"
+    }
+  },
+  "pandas_date_format_detection": {
+    "values": 119695,
+    "rowwise_apply": {
+      "median_s": 0.0664,
+      "min_s": 0.0657,
+      "max_s": 0.0671,
+      "runs": [
+        0.0671,
+        0.0657,
+        0.0664
+      ]
+    },
+    "vectorized": {
+      "median_s": 0.1789,
+      "min_s": 0.1766,
+      "max_s": 0.1804,
+      "runs": [
+        0.1804,
+        0.1766,
+        0.1789
+      ]
+    },
+    "speedup_x": 0.4
+  },
+  "dbt_initial_full_build_drop_1": {
+    "seconds": 8.76
+  },
+  "marts_build_staging_view_vs_table": {
+    "models": [
+      "fact_inventory",
+      "fact_purchase_orders"
+    ],
+    "staging_as_view": {
+      "median_s": 32.4213,
+      "min_s": 32.1182,
+      "max_s": 32.7243,
+      "runs": [
+        32.1182,
+        32.7243
+      ]
+    },
+    "staging_as_table": {
+      "median_s": 2.768,
+      "min_s": 2.6879,
+      "max_s": 2.8481,
+      "runs": [
+        2.6879,
+        2.8481
+      ]
+    },
+    "speedup_x": 11.7
+  },
+  "dbt_full_vs_incremental_drop_2": {
+    "incremental_seconds": 8.19,
+    "full_refresh_seconds": 11.45,
+    "speedup_x": 1.4,
+    "new_sales_documents": 20809,
+    "fact_node_seconds": {
+      "fact_inventory": {
+        "incremental": 0.294,
+        "full": 0.851
+      },
+      "fact_purchase_orders": {
+        "incremental": 0.37,
+        "full": 0.41
+      },
+      "fact_sales": {
+        "incremental": 1.021,
+        "full": 1.39
+      },
+      "fact_shipments": {
+        "incremental": 0.382,
+        "full": 3.447
+      }
+    },
+    "note": "dbt build time includes tests and seeds-free model runs; most of the total is fixed per-node overhead"
+  },
+  "query_performance": {
+    "with_indexes": {
+      "quarter_by_category": {
+        "median_ms": 6.118,
+        "min_ms": 5.975,
+        "max_ms": 6.715,
+        "top_plan_node": "Aggregate"
+      },
+      "single_order_lookup": {
+        "median_ms": 0.049,
+        "min_ms": 0.046,
+        "max_ms": 0.071,
+        "top_plan_node": "Bitmap Heap Scan"
+      }
+    },
+    "without_indexes": {
+      "quarter_by_category": {
+        "median_ms": 11.736,
+        "min_ms": 11.145,
+        "max_ms": 13.176,
+        "top_plan_node": "Aggregate"
+      },
+      "single_order_lookup": {
+        "median_ms": 5.227,
+        "min_ms": 3.36,
+        "max_ms": 5.743,
+        "top_plan_node": "Seq Scan"
+      }
+    },
+    "indexes_tested": [
+      "CREATE INDEX fact_sales_order_date_key_idx1 ON marts.fact_sales USING btree (order_date_key)",
+      "CREATE INDEX fact_sales_customer_key_idx1 ON marts.fact_sales USING btree (customer_key)",
+      "CREATE INDEX fact_sales_product_key_idx1 ON marts.fact_sales USING btree (product_key)",
+      "CREATE INDEX fact_sales_order_id_idx1 ON marts.fact_sales USING btree (order_id)"
+    ],
+    "dashboard_query_reporting_table": {
+      "median_ms": 0.637,
+      "min_ms": 0.609,
+      "max_ms": 0.757,
+      "top_plan_node": "Aggregate"
+    },
+    "dashboard_query_star_schema": {
+      "median_ms": 51.249,
+      "min_ms": 44.978,
+      "max_ms": 72.051,
+      "top_plan_node": "Aggregate"
+    },
+    "fact_sales_rows": 49756
+  },
+  "data_volumes": {
+    "raw.sales_orders": 20809,
+    "raw.crm_customers": 10840,
+    "raw.inventory_snapshots": 20200,
+    "raw.purchase_orders": 5555,
+    "raw.shipments": 10382,
+    "raw.product_catalog": 5020,
+    "marts.fact_sales": 49756,
+    "marts.fact_inventory": 19760,
+    "marts.fact_purchase_orders": 4985,
+    "marts.fact_shipments": 10222,
+    "marts.dim_customer": 10765,
+    "marts.dim_product": 5600
+  },
+  "database_size_mb": 203.9,
+  "failed_record_pct": {
+    "rejected_records": 737,
+    "raw_records_checked": 56946,
+    "pct": 1.29
+  },
+  "finished_at": "2026-12-07T00:59:54+00:00"
+}

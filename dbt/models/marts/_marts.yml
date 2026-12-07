@@ -1,0 +1,135 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar dimension 2024-2027.
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+
+  - name: dim_warehouse
+    description: Distribution centres (SIMULATED reference data) plus a -1 "not applicable" member.
+    columns:
+      - name: warehouse_key
+        tests: [unique, not_null]
+      - name: warehouse_code
+        tests: [unique, not_null]
+
+  - name: dim_supplier
+    columns:
+      - name: supplier_key
+        tests: [unique, not_null]
+      - name: supplier_id
+        tests: [unique, not_null]
+
+  - name: dim_customer
+    description: Customer dimension, SCD Type 2. Duplicate CRM ids are merged into a master id first.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - scd2_no_overlap
+      - name: segment
+        tests:
+          - accepted_values:
+              values: ['Consumer', 'Small Business', 'Corporate', 'Unknown']
+
+  - name: dim_product
+    description: Product dimension, SCD Type 2 on list price and unit cost.
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+      - name: sku
+        tests:
+          - not_null
+          - scd2_no_overlap
+      - name: list_price_usd
+        tests: [not_null, non_negative]
+      - name: category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Home & Kitchen', 'Sports & Outdoors', 'Beauty', 'Toys', 'Office']
+
+  - name: fact_sales
+    description: One row per order line (valid lines only; rejected lines are in quarantine.q_sales_lines).
+    columns:
+      - name: sales_key
+        tests: [unique, not_null]
+      - name: order_line_id
+        tests: [unique, not_null]
+      - name: order_date_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_customer'), field: customer_key}
+      - name: product_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_product'), field: product_key}
+      - name: warehouse_key
+        tests:
+          - relationships: {to: ref('dim_warehouse'), field: warehouse_key}
+      - name: quantity
+        tests: [not_null, non_negative]
+      - name: net_amount_usd
+        tests: [not_null, non_negative]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ['web', 'mobile_app', 'marketplace']
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['completed', 'shipped', 'cancelled', 'returned']
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ['USD', 'CAD', 'EUR']
+
+  - name: fact_inventory
+    columns:
+      - name: inventory_key
+        tests: [unique, not_null]
+      - name: product_key
+        tests:
+          - relationships: {to: ref('dim_product'), field: product_key}
+      - name: warehouse_key
+        tests:
+          - relationships: {to: ref('dim_warehouse'), field: warehouse_key}
+      - name: qty_on_hand
+        tests: [not_null, non_negative]
+
+  - name: fact_purchase_orders
+    columns:
+      - name: purchase_order_key
+        tests: [unique, not_null]
+      - name: po_number
+        tests: [unique, not_null]
+      - name: supplier_key
+        tests:
+          - relationships: {to: ref('dim_supplier'), field: supplier_key}
+      - name: po_status
+        tests:
+          - accepted_values:
+              values: ['Open', 'Received', 'Partially Received', 'Cancelled']
+      - name: qty_ordered
+        tests: [non_negative]
+
+  - name: fact_shipments
+    columns:
+      - name: shipment_key
+        tests: [unique, not_null]
+      - name: tracking_number
+        tests: [unique, not_null]
+      - name: order_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stg_sales_orders'), field: order_id}
+      - name: transit_days
+        tests: [non_negative]

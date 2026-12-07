@@ -1,0 +1,4 @@
+snapshot_date,warehouse_code,sku,qty_on_hand,qty_reserved,reorder_point,unit_cost
+31-Jan-2025,WH03,EL-04123,108,17,80,46.39
+31-Jan-2025,WH03,SO-04911,110,3,60,22.8
+31-Jan-2025,WH03,EL-04549,41,19,25,51.16

@@ -1,0 +1,281 @@
+{
+  "run_id": "retail_warehouse_load__manual__2026-12-07T01:20:24+00:00",
+  "generated_at": "2026-12-07T01:21:04+00:00",
+  "checks": [
+    {
+      "check_name": "ingestion_failed_tasks_last_run",
+      "layer": "ingestion",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Ingestion tasks that failed in the latest ingestion run"
+    },
+    {
+      "check_name": "raw_records_missing_primary_key",
+      "layer": "raw",
+      "severity": "warn",
+      "status": "fail",
+      "failed_rows": 25,
+      "threshold": 0,
+      "details": "Source records without a primary key (quarantined at ingestion, never loaded to raw)"
+    },
+    {
+      "check_name": "raw_duplicate_api_documents",
+      "layer": "raw",
+      "severity": "warn",
+      "status": "fail",
+      "failed_rows": 300,
+      "threshold": 0,
+      "details": "Identical order documents delivered more than once by the API (deduplicated in staging)"
+    },
+    {
+      "check_name": "fact_sales_duplicate_order_lines",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Order lines present more than once in fact_sales"
+    },
+    {
+      "check_name": "fact_shipments_duplicate_tracking",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Tracking numbers present more than once in fact_shipments"
+    },
+    {
+      "check_name": "fact_po_duplicate_po_numbers",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Purchase orders present more than once"
+    },
+    {
+      "check_name": "null_primary_keys",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Null surrogate keys in any fact or dimension"
+    },
+    {
+      "check_name": "orphan_fact_sales_dimension_keys",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "fact_sales rows whose customer, product or date key has no dimension row"
+    },
+    {
+      "check_name": "orphan_shipments_without_order",
+      "layer": "transform",
+      "severity": "warn",
+      "status": "fail",
+      "failed_rows": 50,
+      "threshold": 0,
+      "details": "Shipments referencing an order the sales API has not delivered (quarantined; resolves if the order arrives late)"
+    },
+    {
+      "check_name": "unresolved_customers_share_pct",
+      "layer": "transform",
+      "severity": "warn",
+      "status": "pass",
+      "failed_rows": 2,
+      "threshold": 5,
+      "details": "Percent of order lines that could not be matched to a CRM customer (guest checkouts)"
+    },
+    {
+      "check_name": "invalid_product_ids",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "SKUs not in the standard XX-00000 format"
+    },
+    {
+      "check_name": "invalid_customer_ids",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Customer ids not in the CRM format"
+    },
+    {
+      "check_name": "negative_inventory_in_fact",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Negative stock quantities that reached the fact table"
+    },
+    {
+      "check_name": "negative_inventory_rejected",
+      "layer": "transform",
+      "severity": "warn",
+      "status": "fail",
+      "failed_rows": 180,
+      "threshold": 0,
+      "details": "Negative stock rows received from warehouses (quarantined)"
+    },
+    {
+      "check_name": "invalid_dates_in_facts",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Future, too-old or out-of-order dates in fact tables"
+    },
+    {
+      "check_name": "future_dated_orders_rejected",
+      "layer": "transform",
+      "severity": "warn",
+      "status": "fail",
+      "failed_rows": 30,
+      "threshold": 0,
+      "details": "Orders with an impossible future order date (quarantined)"
+    },
+    {
+      "check_name": "sales_line_reconciliation",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Staged order lines minus (loaded + quarantined) lines; must be 0"
+    },
+    {
+      "check_name": "sales_amount_reconciliation_cents",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Difference in cents between source and fact gross sales (local currency)"
+    },
+    {
+      "check_name": "po_reconciliation",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Staged POs minus (loaded + quarantined) POs; must be 0"
+    },
+    {
+      "check_name": "missing_shipments_for_shipped_orders",
+      "layer": "marts",
+      "severity": "warn",
+      "status": "fail",
+      "failed_rows": 175,
+      "threshold": 0,
+      "details": "Shipped orders older than 14 days with no carrier shipment record"
+    },
+    {
+      "check_name": "scd2_customers_not_one_current_version",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Customers without exactly one current SCD2 version"
+    },
+    {
+      "check_name": "scd2_products_not_one_current_version",
+      "layer": "marts",
+      "severity": "error",
+      "status": "pass",
+      "failed_rows": 0,
+      "threshold": 0,
+      "details": "Products without exactly one current SCD2 version"
+    },
+    {
+      "check_name": "rejected_record_rate_pct_x100",
+      "layer": "transform",
+      "severity": "warn",
+      "status": "pass",
+      "failed_rows": 129,
+      "threshold": 200,
+      "details": "Rejected records as percent x100 of all raw records (warn above 2.00%)"
+    }
+  ],
+  "quarantine": [
+    {
+      "layer": "transform",
+      "source": "inventory",
+      "reason": "duplicate row in export",
+      "records": 200
+    },
+    {
+      "layer": "transform",
+      "source": "inventory",
+      "reason": "negative quantity on hand",
+      "records": 180
+    },
+    {
+      "layer": "transform",
+      "source": "sales_api",
+      "reason": "order date in the future",
+      "records": 77
+    },
+    {
+      "layer": "transform",
+      "source": "sales_api",
+      "reason": "unknown sku",
+      "records": 60
+    },
+    {
+      "layer": "transform",
+      "source": "inventory",
+      "reason": "missing sku",
+      "records": 60
+    },
+    {
+      "layer": "transform",
+      "source": "logistics",
+      "reason": "order does not exist",
+      "records": 50
+    },
+    {
+      "layer": "transform",
+      "source": "sales_api",
+      "reason": "non-positive quantity",
+      "records": 40
+    },
+    {
+      "layer": "transform",
+      "source": "logistics",
+      "reason": "delivered before shipped",
+      "records": 30
+    },
+    {
+      "layer": "ingestion",
+      "source": "sales_api",
+      "reason": "missing order_id (primary key)",
+      "records": 25
+    },
+    {
+      "layer": "transform",
+      "source": "erp",
+      "reason": "unknown item code",
+      "records": 15
+    }
+  ],
+  "summary": {
+    "checks": 23,
+    "passed": 17,
+    "failed_error": 0,
+    "failed_warn": 6
+  }
+}

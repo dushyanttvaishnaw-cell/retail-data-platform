@@ -1,0 +1,299 @@
+{
+  "generated_at": "2026-12-07T01:21:11",
+  "tables": {
+    "raw.sales_orders": {
+      "rows": 20809,
+      "duplicate_rows": 300,
+      "columns": {
+        "order_id": {
+          "null_pct": 0.0,
+          "distinct": 20109
+        },
+        "source_updated_at": {
+          "null_pct": 0.0,
+          "distinct": 20505
+        }
+      }
+    },
+    "raw.crm_customers": {
+      "rows": 10840,
+      "duplicate_rows": 0,
+      "columns": {
+        "customer_id": {
+          "null_pct": 0.0,
+          "distinct": 10040
+        },
+        "first_name": {
+          "null_pct": 0.0,
+          "distinct": 30
+        },
+        "last_name": {
+          "null_pct": 0.0,
+          "distinct": 30
+        },
+        "email": {
+          "null_pct": 0.0,
+          "distinct": 10040
+        },
+        "phone": {
+          "null_pct": 1.81,
+          "distinct": 9818
+        },
+        "city": {
+          "null_pct": 0.0,
+          "distinct": 20
+        },
+        "state": {
+          "null_pct": 0.0,
+          "distinct": 17
+        },
+        "region": {
+          "null_pct": 0.0,
+          "distinct": 5
+        },
+        "segment": {
+          "null_pct": 0.0,
+          "distinct": 3
+        },
+        "created_at": {
+          "null_pct": 0.0,
+          "distinct": 10040
+        },
+        "updated_at": {
+          "null_pct": 0.0,
+          "distinct": 10839
+        }
+      }
+    },
+    "raw.inventory_snapshots": {
+      "rows": 20200,
+      "duplicate_rows": 200,
+      "columns": {
+        "snapshot_date": {
+          "null_pct": 0.0,
+          "distinct": 72,
+          "date_formats": {
+            "iso_date": 6752,
+            "us_mdy": 6688,
+            "dd_mon_yyyy": 3380,
+            "yyyymmdd": 3380
+          }
+        },
+        "warehouse_code": {
+          "null_pct": 0.0,
+          "distinct": 12
+        },
+        "sku": {
+          "null_pct": 0.3,
+          "distinct": 1012
+        },
+        "qty_on_hand": {
+          "null_pct": 0.0,
+          "distinct": 905
+        },
+        "qty_reserved": {
+          "null_pct": 0.0,
+          "distinct": 26
+        },
+        "reorder_point": {
+          "null_pct": 0.0,
+          "distinct": 4
+        },
+        "unit_cost": {
+          "null_pct": 0.0,
+          "distinct": 914
+        }
+      }
+    },
+    "raw.purchase_orders": {
+      "rows": 5555,
+      "duplicate_rows": 316,
+      "columns": {
+        "po_number": {
+          "null_pct": 0.0,
+          "distinct": 5000
+        },
+        "supplier_id": {
+          "null_pct": 0.0,
+          "distinct": 385
+        },
+        "item_code": {
+          "null_pct": 0.0,
+          "distinct": 3138
+        },
+        "order_date": {
+          "null_pct": 0.0,
+          "distinct": 4994,
+          "date_formats": {
+            "iso_datetime": 5264,
+            "slash_ymd": 291
+          }
+        },
+        "expected_date": {
+          "null_pct": 0.0,
+          "distinct": 585,
+          "date_formats": {
+            "iso_date": 5555
+          }
+        },
+        "received_date": {
+          "null_pct": 13.92,
+          "distinct": 534,
+          "date_formats": {
+            "iso_date": 4782
+          }
+        },
+        "qty_ordered": {
+          "null_pct": 0.0,
+          "distinct": 6
+        },
+        "qty_received": {
+          "null_pct": 0.0,
+          "distinct": 229
+        },
+        "unit_cost": {
+          "null_pct": 0.0,
+          "distinct": 2736
+        },
+        "currency": {
+          "null_pct": 0.0,
+          "distinct": 3
+        },
+        "status": {
+          "null_pct": 0.0,
+          "distinct": 8
+        },
+        "last_modified": {
+          "null_pct": 0.0,
+          "distinct": 5195,
+          "date_formats": {
+            "iso_datetime": 5555
+          }
+        }
+      }
+    },
+    "raw.suppliers": {
+      "rows": 405,
+      "duplicate_rows": 200,
+      "columns": {
+        "supplier_id": {
+          "null_pct": 0.0,
+          "distinct": 205
+        },
+        "supplier_name": {
+          "null_pct": 0.0,
+          "distinct": 154
+        },
+        "country": {
+          "null_pct": 0.0,
+          "distinct": 8
+        },
+        "lead_time_days": {
+          "null_pct": 0.0,
+          "distinct": 54
+        },
+        "payment_terms": {
+          "null_pct": 0.0,
+          "distinct": 4
+        },
+        "rating": {
+          "null_pct": 0.0,
+          "distinct": 26
+        }
+      }
+    },
+    "raw.shipments": {
+      "rows": 10382,
+      "duplicate_rows": 80,
+      "columns": {
+        "tracking_number": {
+          "null_pct": 0.0,
+          "distinct": 10302
+        },
+        "carrier": {
+          "null_pct": 0.0,
+          "distinct": 3
+        }
+      }
+    },
+    "raw.product_catalog": {
+      "rows": 5020,
+      "duplicate_rows": 20,
+      "columns": {
+        "product_id": {
+          "null_pct": 0.0,
+          "distinct": 5000
+        },
+        "sku": {
+          "null_pct": 0.0,
+          "distinct": 5000
+        },
+        "product_name": {
+          "null_pct": 0.0,
+          "distinct": 4983
+        },
+        "category": {
+          "null_pct": 0.5,
+          "distinct": 24
+        },
+        "subcategory": {
+          "null_pct": 0.0,
+          "distinct": 24
+        },
+        "brand": {
+          "null_pct": 0.0,
+          "distinct": 16
+        },
+        "supplier_id": {
+          "null_pct": 0.0,
+          "distinct": 200
+        },
+        "unit_cost": {
+          "null_pct": 0.0,
+          "distinct": 3109
+        },
+        "list_price": {
+          "null_pct": 0.0,
+          "distinct": 3831
+        },
+        "currency": {
+          "null_pct": 0.0,
+          "distinct": 1
+        },
+        "updated_at": {
+          "null_pct": 0.0,
+          "distinct": 1798
+        }
+      }
+    },
+    "raw.product_price_updates": {
+      "rows": 600,
+      "duplicate_rows": 0,
+      "columns": {
+        "sku": {
+          "null_pct": 0.0,
+          "distinct": 600
+        },
+        "new_list_price": {
+          "null_pct": 0.0,
+          "distinct": 584
+        },
+        "new_unit_cost": {
+          "null_pct": 0.0,
+          "distinct": 558
+        },
+        "effective_date": {
+          "null_pct": 0.0,
+          "distinct": 19,
+          "date_formats": {
+            "us_mdy": 600
+          }
+        },
+        "reason": {
+          "null_pct": 0.0,
+          "distinct": 4
+        }
+      }
+    }
+  }
+}

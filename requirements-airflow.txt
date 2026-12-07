@@ -1,0 +1,4 @@
+# Install with the official constraints file:
+#   pip install -r requirements-airflow.txt -c https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+apache-airflow[postgres]==2.10.5
+-r requirements.txt

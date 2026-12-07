@@ -1,0 +1,85 @@
+/home/claude/envs/af/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-06T17:19:19.940-0800] {dagbag.py:588} INFO - Filling up the DagBag from /home/claude/retail-data-platform/airflow/dags
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+[2026-12-06T17:19:19.990-0800] {dag.py:4435} INFO - dagrun id: retail_transformation
+[2026-12-06T17:19:19.998-0800] {dag.py:4451} INFO - created dagrun <DagRun retail_transformation @ 2026-12-07 01:19:18+00:00: manual__2026-12-07T01:19:18+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-06T17:19:20.016-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=dbt_seed map_index=-1
+[2026-12-06T17:19:20.016-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_transformation.dbt_seed manual__2026-12-07T01:19:18+00:00 [scheduled]>
+[2026-12-06 17:19:20,050] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_transformation' AIRFLOW_CTX_TASK_ID='dbt_seed' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:18+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:18+00:00'
+[2026-12-06T17:19:20.050-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_transformation' AIRFLOW_CTX_TASK_ID='dbt_seed' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:18+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:18+00:00'
+[2026-12-06T17:19:20.051-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:19:20,055 INFO dbt running /home/claude/envs/dbt/bin/dbt seed --project-dir /home/claude/retail-data-platform/dbt
+2026-12-06 17:19:22,390 INFO dbt dbt finished in 2.33s (exit 0)
+01:19:21  Running with dbt=1.9.11
+01:19:21  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+01:19:21  Registered adapter: postgres=1.9.1
+01:19:21  Found 38 models, 63 data tests, 3 seeds, 15 sources, 489 macros
+01:19:21  
+01:19:21  Concurrency: 4 threads (target='dev')
+01:19:21  
+01:19:21  1 of 3 START seed file reference.category_codes ................................ [RUN]
+01:19:21  2 of 3 START seed file reference.fx_rates ...................................... [RUN]
+01:19:21  3 of 3 START seed file reference.warehouses .................................... [RUN]
+01:19:21  3 of 3 OK loaded seed file reference.warehouses ................................ [INSERT 6 in 0.13s]
+01:19:22  2 of 3 OK loaded seed file reference.fx_rates .................................. [INSERT 72 in 0.14s]
+01:19:22  1 of 3 OK loaded seed file reference.category_codes ............................ [INSERT 6 in 0.14s]
+01:19:22  
+01:19:22  Finished running 3 seeds in 0 hours 0 minutes and 0.41 seconds (0.41s).
+01:19:22  
+01:19:22  Completed successfully
+01:19:22  
+01:19:22  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3
+[2026-12-06 17:19:22,396] {python.py:240} INFO - Done. Returned value was: 2.33
+[2026-12-06T17:19:22.396-0800] {python.py:240} INFO - Done. Returned value was: 2.33
+[2026-12-06T17:19:22.407-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:19:22.408-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_transformation, task_id=dbt_seed, run_id=manual__2026-12-07T01:19:18+00:00, execution_date=20261207T011918, start_date=, end_date=20261207T011922
+[2026-12-06T17:19:22.417-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=dbt_seed map_index=-1
+[2026-12-06T17:19:22.429-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=dbt_build_staging map_index=-1
+[2026-12-06T17:19:22.429-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_transformation.dbt_build_staging manual__2026-12-07T01:19:18+00:00 [scheduled]>
+[2026-12-06 17:19:22,452] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_transformation' AIRFLOW_CTX_TASK_ID='dbt_build_staging' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:18+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:18+00:00'
+[2026-12-06T17:19:22.452-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_transformation' AIRFLOW_CTX_TASK_ID='dbt_build_staging' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:18+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:18+00:00'
+[2026-12-06T17:19:22.453-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:19:22,461 INFO dbt running /home/claude/envs/dbt/bin/dbt build --select staging intermediate --indirect-selection cautious --project-dir /home/claude/retail-data-platform/dbt
+2026-12-06 17:19:25,823 INFO dbt dbt finished in 3.36s (exit 0)
+01:19:24  9 of 16 START sql view model intermediate.int_product_versions ................. [RUN]
+01:19:24  8 of 16 OK created sql table model staging.stg_suppliers ....................... [SELECT 200 in 0.08s]
+01:19:24  10 of 16 START sql view model intermediate.int_inventory_validated ............. [RUN]
+01:19:24  9 of 16 OK created sql view model intermediate.int_product_versions ............ [CREATE VIEW in 0.10s]
+01:19:24  11 of 16 START sql view model intermediate.int_customer_identity ............... [RUN]
+01:19:24  10 of 16 OK created sql view model intermediate.int_inventory_validated ........ [CREATE VIEW in 0.09s]
+01:19:24  12 of 16 START sql view model intermediate.int_purchase_orders_validated ....... [RUN]
+01:19:24  11 of 16 OK created sql view model intermediate.int_customer_identity .......... [CREATE VIEW in 0.09s]
+01:19:24  7 of 16 OK created sql table model staging.stg_shipments ....................... [SELECT 9559 in 0.27s]
+01:19:24  13 of 16 START sql view model intermediate.int_customer_versions ............... [RUN]
+01:19:24  12 of 16 OK created sql view model intermediate.int_purchase_orders_validated .. [CREATE VIEW in 0.07s]
+01:19:25  13 of 16 OK created sql view model intermediate.int_customer_versions .......... [CREATE VIEW in 0.04s]
+01:19:25  6 of 16 OK created sql table model staging.stg_sales_orders .................... [SELECT 18591 in 0.45s]
+01:19:25  14 of 16 START sql view model intermediate.int_shipments_validated ............. [RUN]
+01:19:25  15 of 16 START sql table model staging.stg_sales_order_lines ................... [RUN]
+01:19:25  14 of 16 OK created sql view model intermediate.int_shipments_validated ........ [CREATE VIEW in 0.04s]
+01:19:25  15 of 16 OK created sql table model staging.stg_sales_order_lines .............. [SELECT 46076 in 0.27s]
+01:19:25  16 of 16 START sql view model intermediate.int_sales_lines_validated ........... [RUN]
+01:19:25  16 of 16 OK created sql view model intermediate.int_sales_lines_validated ...... [CREATE VIEW in 0.03s]
+01:19:25  
+01:19:25  Finished running 9 table models, 7 view models in 0 hours 0 minutes and 1.36 seconds (1.36s).
+01:19:25  
+01:19:25  Completed successfully
+01:19:25  
+01:19:25  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 TOTAL=16
+[2026-12-06 17:19:25,837] {python.py:240} INFO - Done. Returned value was: 3.36
+[2026-12-06T17:19:25.837-0800] {python.py:240} INFO - Done. Returned value was: 3.36
+[2026-12-06T17:19:25.848-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:19:25.849-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_transformation, task_id=dbt_build_staging, run_id=manual__2026-12-07T01:19:18+00:00, execution_date=20261207T011918, start_date=, end_date=20261207T011925
+[2026-12-06T17:19:25.854-0800] {manager.py:96} WARNING - DatasetModel Dataset(uri='postgres://warehouse/retail_dw/staging', extra=None) not found
+[2026-12-06T17:19:25.863-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=dbt_build_staging map_index=-1
+[2026-12-06T17:19:25.865-0800] {dagrun.py:854} INFO - Marking run <DagRun retail_transformation @ 2026-12-07 01:19:18+00:00: manual__2026-12-07T01:19:18+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-06T17:19:25.865-0800] {dagrun.py:905} INFO - DagRun Finished: dag_id=retail_transformation, execution_date=2026-12-07 01:19:18+00:00, run_id=manual__2026-12-07T01:19:18+00:00, run_start_date=2026-12-07 01:19:18+00:00, run_end_date=2026-12-07 01:19:25.865901+00:00, run_duration=7.865901, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-07 01:19:18+00:00, data_interval_end=2026-12-07 01:19:18+00:00, dag_hash=None

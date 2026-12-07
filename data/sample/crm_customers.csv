@@ -1,0 +1,6 @@
+customer_id,first_name,last_name,email,phone,city,state,region,segment,created_at,updated_at
+C000001,Richard,Chen,richard.chen1@example.com,(638) 254-6627,Dallas,TX,South,Corporate,2023-02-16 11:31:41,2023-02-16 11:31:41
+C000002,James,Lopez,james.lopez2@example.com,(290) 753-4753,Austin,TX,South,Consumer,2023-06-29 08:09:18,2023-06-29 08:09:18
+C000003,Wei,Martinez,wei.martinez3@example.com,(487) 241-8443,Atlanta,GA,Southeast,Corporate,2026-03-03 11:18:42,2026-03-03 11:18:42
+C000004,William,Davis,william.davis4@example.com,(665) 394-3399,Boston,MA,Northeast,Small Business,2023-07-08 07:07:07,2023-07-08 07:07:07
+C000005,Jennifer,Jones,jennifer.jones5@example.com,(866) 926-2314,Charlotte,NC,Southeast,Consumer,2024-04-26 23:22:46,2024-04-26 23:22:46

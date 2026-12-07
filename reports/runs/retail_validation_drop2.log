@@ -1,0 +1,44 @@
+/home/claude/envs/af/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-06T17:20:15.147-0800] {dagbag.py:588} INFO - Filling up the DagBag from /home/claude/retail-data-platform/airflow/dags
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+[2026-12-06T17:20:15.197-0800] {dag.py:4435} INFO - dagrun id: retail_validation
+[2026-12-06T17:20:15.203-0800] {dag.py:4451} INFO - created dagrun <DagRun retail_validation @ 2026-12-07 01:20:13+00:00: manual__2026-12-07T01:20:13+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-06T17:20:15.223-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=raw_checks map_index=-1
+[2026-12-06T17:20:15.223-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_validation.raw_checks manual__2026-12-07T01:20:13+00:00 [scheduled]>
+[2026-12-06 17:20:15,250] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_validation' AIRFLOW_CTX_TASK_ID='raw_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:13+00:00'
+[2026-12-06T17:20:15.250-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_validation' AIRFLOW_CTX_TASK_ID='raw_checks' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:13+00:00'
+[2026-12-06T17:20:15.251-0800] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-06 17:20:15,266] {python.py:240} INFO - Done. Returned value was: {'failed_ingestion_tasks': 0}
+[2026-12-06T17:20:15.266-0800] {python.py:240} INFO - Done. Returned value was: {'failed_ingestion_tasks': 0}
+[2026-12-06T17:20:15.275-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:15.275-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_validation, task_id=raw_checks, run_id=manual__2026-12-07T01:20:13+00:00, execution_date=20261207T012013, start_date=, end_date=20261207T012015
+[2026-12-06T17:20:15.282-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=raw_checks map_index=-1
+[2026-12-06T17:20:15.290-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=source_freshness map_index=-1
+[2026-12-06T17:20:15.290-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_validation.source_freshness manual__2026-12-07T01:20:13+00:00 [scheduled]>
+[2026-12-06 17:20:15,301] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_validation' AIRFLOW_CTX_TASK_ID='source_freshness' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:13+00:00'
+[2026-12-06T17:20:15.301-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_validation' AIRFLOW_CTX_TASK_ID='source_freshness' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:13+00:00'
+[2026-12-06T17:20:15.301-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:15,302 INFO dbt running /home/claude/envs/dbt/bin/dbt test --select source:* --project-dir /home/claude/retail-data-platform/dbt
+2026-12-06 17:20:17,330 INFO dbt dbt finished in 2.03s (exit 0)
+01:20:16  Running with dbt=1.9.11
+01:20:16  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+01:20:16  Registered adapter: postgres=1.9.1
+01:20:16  Found 38 models, 63 data tests, 3 seeds, 15 sources, 489 macros
+01:20:16  Nothing to do. Try checking your model configs and model specification args
+[2026-12-06 17:20:17,338] {python.py:240} INFO - Done. Returned value was: 2.03
+[2026-12-06T17:20:17.338-0800] {python.py:240} INFO - Done. Returned value was: 2.03
+[2026-12-06T17:20:17.348-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:17.348-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_validation, task_id=source_freshness, run_id=manual__2026-12-07T01:20:13+00:00, execution_date=20261207T012013, start_date=, end_date=20261207T012017
+[2026-12-06T17:20:17.354-0800] {manager.py:96} WARNING - DatasetModel Dataset(uri='postgres://warehouse/retail_dw/raw_validated', extra=None) not found
+[2026-12-06T17:20:17.363-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=source_freshness map_index=-1
+[2026-12-06T17:20:17.365-0800] {dagrun.py:854} INFO - Marking run <DagRun retail_validation @ 2026-12-07 01:20:13+00:00: manual__2026-12-07T01:20:13+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-06T17:20:17.365-0800] {dagrun.py:905} INFO - DagRun Finished: dag_id=retail_validation, execution_date=2026-12-07 01:20:13+00:00, run_id=manual__2026-12-07T01:20:13+00:00, run_start_date=2026-12-07 01:20:13+00:00, run_end_date=2026-12-07 01:20:17.365626+00:00, run_duration=4.365626, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-07 01:20:13+00:00, data_interval_end=2026-12-07 01:20:13+00:00, dag_hash=None

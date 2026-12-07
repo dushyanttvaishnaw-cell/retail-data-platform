@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Data Platform Dashboard</title>
+<meta name="description" content="Five-page operations dashboard built from a working ETL/ELT pipeline (Python, PostgreSQL, dbt, Airflow). Business data is simulated.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --good-text: #006c10;
+  --banner: #fff6e0; --banner-ink: #5c4300;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263; --good-text: #53c556;
+    --banner: #2a2312; --banner-ink: #f2d38a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+  --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263; --good-text: #53c556;
+  --banner: #2a2312; --banner-ink: #f2d38a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 28px 0; max-width: 1360px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+.sub { color: var(--text-secondary); margin: 0 0 12px; }
+.sub a { color: inherit; }
+.banner { background: var(--banner); color: var(--banner-ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 14px; }
+nav { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+nav button { font: inherit; border: 0; background: none; color: var(--text-secondary); padding: 10px 14px; cursor: pointer;
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); font-weight: 600; }
+nav button:hover { color: var(--text-primary); }
+main { max-width: 1360px; margin: 0 auto; padding: 16px 28px 48px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 16px; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
+.filters select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); min-width: 150px; }
+.filters .reset { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); background: none; color: var(--text-secondary); cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+@media (max-width: 1000px) { .span-3 { grid-column: span 6; } .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; } }
+@media (max-width: 560px) { .span-3 { grid-column: span 12; } header, main { padding-left: 14px; padding-right: 14px; } }
+.card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+.card .note { color: var(--text-secondary); font-size: 12px; margin: 0 0 8px; }
+.kpi .label { color: var(--text-secondary); font-size: 12px; }
+.kpi .value { font-size: 26px; font-weight: 650; margin-top: 2px; letter-spacing: -0.01em; }
+.kpi .ctx { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-size: 11px; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 6px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); z-index: 10; display: none; min-width: 140px; }
+.tip .t { font-weight: 600; margin-bottom: 4px; }
+.tip .r { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tip .r i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; border-bottom: 1px solid var(--border); padding: 6px 8px; white-space: nowrap; }
+td { border-bottom: 1px solid var(--border); padding: 6px 8px; font-variant-numeric: tabular-nums; }
+td.n, th.n { text-align: right; }
+.scroll { max-height: 360px; overflow: auto; }
+#tAlerts td:last-child { min-width: 220px; white-space: normal; overflow-wrap: anywhere; }
+#tAlerts td:first-child { white-space: nowrap; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.pass { --c: var(--good); } .warn { --c: var(--warning); } .fail { --c: var(--critical); }
+details.tbl { margin-top: 6px; } details.tbl summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+.themebtn { float: right; font: inherit; font-size: 12px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+footer { color: var(--text-secondary); font-size: 12px; max-width: 1360px; margin: 0 auto; padding: 0 28px 32px; }
+footer a { color: inherit; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <button class="themebtn" id="themeBtn" type="button">Theme</button>
+  <h1>Retail Data Platform</h1>
+  <p class="sub">Operations dashboard fed by a working ETL/ELT pipeline: Python ingestion, PostgreSQL, dbt star schema, Airflow, data quality checks.
+    <a href="https://github.com/dushyanttvaishnaw-cell/retail-data-platform" id="repoLink">Source code</a></p>
+  <div class="banner"><strong>Simulated business data.</strong> Customers, orders, inventory, suppliers and shipments are synthetic (seeded generator). The pipeline runs, data quality results and benchmark timings are real measurements. <span id="genTime"></span></div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-page="exec" aria-selected="true">Executive</button>
+    <button role="tab" data-page="sales" aria-selected="false">Sales</button>
+    <button role="tab" data-page="inv" aria-selected="false">Inventory</button>
+    <button role="tab" data-page="supply" aria-selected="false">Supply Chain</button>
+    <button role="tab" data-page="pipe" aria-selected="false">Pipeline Monitoring</button>
+  </nav>
+</header>
+<main>
+  <div class="filters" id="filters">
+    <label>Period <select id="fPeriod"></select></label>
+    <label data-scope="sales">Category <select id="fCategory"></select></label>
+    <label data-scope="sales">Customer region <select id="fRegion"></select></label>
+    <label data-scope="sales">Channel <select id="fChannel"></select></label>
+    <label data-scope="inv">Warehouse <select id="fWarehouse"></select></label>
+    <button class="reset" id="fReset" type="button">Reset filters</button>
+  </div>
+
+  <!-- ===================================================== Executive -->
+  <section data-page="exec">
+    <div class="grid">
+      <div class="card kpi span-3"><div class="label">Net revenue</div><div class="value" id="kRev"></div><div class="ctx" id="kRevCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Orders</div><div class="value" id="kOrders"></div><div class="ctx" id="kOrdersCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Gross margin</div><div class="value" id="kMargin"></div><div class="ctx" id="kMarginCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">On-time delivery (shipments)</div><div class="value" id="kOtd"></div><div class="ctx" id="kOtdCtx"></div></div>
+      <div class="card span-8"><h2>Net revenue by month</h2><p class="note">Completed and shipped orders, USD (CAD and EUR converted at monthly rates)</p><div class="chart" id="cRevMonthly"></div></div>
+      <div class="card span-4"><h2>Net revenue by category</h2><p class="note">Selected period</p><div class="chart" id="cRevCat"></div></div>
+      <div class="card span-6"><h2>Net revenue by customer region</h2><p class="note">Region the customer lived in when they ordered (SCD Type 2). Unknown = guest checkouts</p><div class="chart" id="cRevRegion"></div></div>
+      <div class="card span-6"><h2>Gross margin % by month</h2><p class="note">(Net revenue minus cost) / net revenue</p><div class="chart" id="cMarginMonthly"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Sales -->
+  <section data-page="sales" hidden>
+    <div class="grid">
+      <div class="card kpi span-3"><div class="label">Average order value</div><div class="value" id="kAov"></div><div class="ctx">Net revenue / revenue orders</div></div>
+      <div class="card kpi span-3"><div class="label">Units sold</div><div class="value" id="kUnits"></div><div class="ctx" id="kUnitsCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Discounts given</div><div class="value" id="kDisc"></div><div class="ctx" id="kDiscCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Returned orders</div><div class="value" id="kRet"></div><div class="ctx" id="kRetCtx"></div></div>
+      <div class="card span-8"><h2>Net revenue by channel</h2><p class="note">USD per month</p><div class="chart" id="cChannel"></div></div>
+      <div class="card span-4"><h2>Orders by channel</h2><p class="note">Selected period</p><div class="chart" id="cChannelOrders"></div></div>
+      <div class="card span-12"><h2>Top 15 products by net revenue</h2><p class="note">All time, recognized revenue only (not affected by filters)</p>
+        <div class="scroll"><table id="tTop"></table></div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Inventory -->
+  <section data-page="inv" hidden>
+    <div class="grid">
+      <div class="card kpi span-3"><div class="label">Inventory value</div><div class="value" id="kInvVal"></div><div class="ctx" id="kInvValCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Units on hand</div><div class="value" id="kInvUnits"></div><div class="ctx" id="kInvUnitsCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Below reorder point</div><div class="value" id="kBelow"></div><div class="ctx" id="kBelowCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Stockouts</div><div class="value" id="kStockout"></div><div class="ctx" id="kStockoutCtx"></div></div>
+      <div class="card span-8"><h2>Inventory value by month-end</h2><p class="note">USD at unit cost, summed over the selected warehouses</p><div class="chart" id="cInvTrend"></div></div>
+      <div class="card span-4"><h2>Value by warehouse</h2><p class="note">Latest month-end in the selected period</p><div class="chart" id="cInvWh"></div></div>
+      <div class="card span-6"><h2>Value by category</h2><p class="note">Latest month-end in the selected period</p><div class="chart" id="cInvCat"></div></div>
+      <div class="card span-6"><h2>Warehouse health</h2><p class="note">Latest month-end in the selected period</p><div class="scroll"><table id="tWh"></table></div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Supply chain -->
+  <section data-page="supply" hidden>
+    <div class="grid">
+      <div class="card kpi span-3"><div class="label">Purchase order spend</div><div class="value" id="kSpend"></div><div class="ctx" id="kSpendCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Supplier on-time rate</div><div class="value" id="kPoOt"></div><div class="ctx">Received on or before the expected date</div></div>
+      <div class="card kpi span-3"><div class="label">Average supplier lead time</div><div class="value" id="kLead"></div><div class="ctx">Order date to received date</div></div>
+      <div class="card kpi span-3"><div class="label">Average transit time</div><div class="value" id="kTransit"></div><div class="ctx">Shipped to delivered, all carriers</div></div>
+      <div class="card span-6"><h2>Purchase order spend by month</h2><p class="note">USD (EUR and CNY POs converted)</p><div class="chart" id="cPoSpend"></div></div>
+      <div class="card span-6"><h2>Supplier on-time rate by month</h2><p class="note">Share of received POs that arrived by the expected date</p><div class="chart" id="cPoOt"></div></div>
+      <div class="card span-6"><h2>Shipment on-time rate by carrier</h2><p class="note">Delivered by the promised date</p><div class="chart" id="cCarrierOt"></div></div>
+      <div class="card span-6"><h2>Shipments by carrier</h2><p class="note">Selected period</p><div class="chart" id="cCarrierVol"></div></div>
+      <div class="card span-12"><h2>Top suppliers by spend</h2><p class="note">All time (not affected by filters)</p><div class="scroll"><table id="tSup"></table></div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Pipeline monitoring -->
+  <section data-page="pipe" hidden>
+    <div class="grid">
+      <div class="card kpi span-3"><div class="label">Pipeline runs</div><div class="value" id="kRuns"></div><div class="ctx" id="kRunsCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Records ingested</div><div class="value" id="kIngested"></div><div class="ctx" id="kIngestedCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Data quality checks</div><div class="value" id="kDq"></div><div class="ctx" id="kDqCtx"></div></div>
+      <div class="card kpi span-3"><div class="label">Rejected records</div><div class="value" id="kRej"></div><div class="ctx" id="kRejCtx"></div></div>
+      <div class="card span-7"><h2>Records loaded per ingestion task</h2><p class="note">Each bar is one source in one run, oldest to newest. Hover for details</p><div class="chart" id="cIngest"></div></div>
+      <div class="card span-5"><h2>Quarantined records by reason</h2><p class="note">Rejected at ingestion or in the dbt transformation layer</p><div class="chart" id="cQuar"></div></div>
+      <div class="card span-12"><h2>Latest data quality run</h2><p class="note" id="dqNote"></p><div class="scroll"><table id="tDq"></table></div></div>
+      <div class="card span-6"><h2>Benchmarks (measured)</h2><p class="note">From benchmarks/run_benchmarks.py, median of repeated runs</p><div id="bench"></div></div>
+      <div class="card span-6"><h2>Slowest dbt models</h2><p class="note">Average seconds across recorded runs</p><div class="chart" id="cDbt"></div></div>
+      <div class="card span-7"><h2>Run history</h2><div class="scroll"><table id="tRuns"></table></div></div>
+      <div class="card span-5"><h2>Alerts and failures</h2><p class="note">Recorded by retries, source health checks and failed tasks</p><div class="scroll"><table id="tAlerts"></table></div></div>
+      <div class="card span-6"><h2>Source health (latest probe)</h2><table id="tHealth"></table></div>
+      <div class="card span-6"><h2>Warehouse tables</h2><table id="tCounts"></table></div>
+    </div>
+  </section>
+</main>
+<footer>Built by Dushyant Vaishnaw. Data refreshed by the pipeline's reporting DAG (dashboards/export_data.py). <span id="footRun"></span></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+/* ----------------------------------------------------------------- helpers */
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const SERIES = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `--series-${i}`);
+const fmtUSD = (v, d = 0) => (v == null || isNaN(v)) ? "–" : "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmtShortUSD = (v) => {
+  const a = Math.abs(v);
+  if (a >= 1e6) return "$" + (v / 1e6).toFixed(a >= 1e7 ? 1 : 2) + "M";
+  if (a >= 1e3) return "$" + (v / 1e3).toFixed(a >= 1e5 ? 0 : 1) + "K";
+  return "$" + Math.round(v);
+};
+const fmtN = (v, d = 0) => (v == null || isNaN(v)) ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmtShortN = (v) => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + "M" : Math.abs(v) >= 1e3 ? (v / 1e3).toFixed(Math.abs(v) >= 1e4 ? 0 : 1) + "K" : String(Math.round(v));
+const fmtPct = (v, d = 1) => (v == null || isNaN(v)) ? "–" : (v * 100).toFixed(d) + "%";
+const sum = (arr, f) => arr.reduce((a, r) => a + (+f(r) || 0), 0);
+const groupSum = (rows, key, val) => { const m = new Map(); rows.forEach((r) => m.set(key(r), (m.get(key(r)) || 0) + (+val(r) || 0))); return m; };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const monthLabel = (ym) => { const [y, m] = ym.split("-"); return new Date(+y, +m - 1, 1).toLocaleString("en-US", { month: "short" }) + " " + y.slice(2); };
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+
+/* tooltip */
+const tip = $("tip");
+function showTip(evt, title, rows) {
+  tip.innerHTML = `<div class="t">${esc(title)}</div>` + rows.map((r) =>
+    `<div class="r"><span>${r.color ? `<i style="background:${r.color}"></i>` : ""}${esc(r.label)}</span><strong>${esc(r.value)}</strong></div>`).join("");
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = evt.clientX + 14, y = evt.clientY + 14;
+  if (x + w > innerWidth - 8) x = evt.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = evt.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+
+function legend(container, series) {
+  if (series.length < 2) return;
+  const lg = document.createElement("div"); lg.className = "legend";
+  series.forEach((s) => { const sp = document.createElement("span"); sp.style.setProperty("--c", s.color); sp.textContent = s.name; lg.appendChild(sp); });
+  container.appendChild(lg);
+}
+
+function tableView(container, headers, rows) {
+  const d = document.createElement("details"); d.className = "tbl";
+  d.innerHTML = `<summary>Show data table</summary><div class="scroll"><table><thead><tr>${headers.map((h, i) => `<th class="${i ? "n" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  container.appendChild(d);
+}
+
+/* ----------------------------------------------------------------- line chart (single axis, crosshair tooltip) */
+function lineChart(container, { labels, series, yFmt = fmtShortN, tipFmt = fmtN, height = 240, yMax, table = true }) {
+  container.innerHTML = "";
+  legend(container, series);
+  const W = Math.max(container.clientWidth, 280), H = height;
+  const directLabels = series.length > 1 && series.length <= 4;
+  const m = { t: 10, r: directLabels ? 92 : 14, b: 26, l: 52 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const maxV = yMax ?? niceMax(Math.max(1e-9, ...series.flatMap((s) => s.values.filter((v) => v != null))));
+  const x = (i) => m.l + (labels.length === 1 ? iw / 2 : (i * iw) / (labels.length - 1));
+  const y = (v) => m.t + ih - (v / maxV) * ih;
+  for (let k = 0; k <= 4; k++) {
+    const v = (maxV * k) / 4, yy = y(v);
+    el("line", { x1: m.l, x2: m.l + iw, y1: yy, y2: yy, stroke: k ? css("--grid") : css("--axis"), "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: yy + 4, "text-anchor": "end" }, svg).textContent = yFmt(v);
+  }
+  const step = Math.ceil(labels.length / Math.max(2, Math.floor(iw / 64)));
+  labels.forEach((lb, i) => { if (i % step === 0 || i === labels.length - 1) el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = monthLabel(lb); });
+  series.forEach((s) => {
+    let d = ""; s.values.forEach((v, i) => { if (v == null) return; d += (d ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); });
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    if (labels.length <= 2) s.values.forEach((v, i) => v != null && el("circle", { cx: x(i), cy: y(v), r: 4, fill: s.color }, svg));
+  });
+  if (directLabels) {   // end-of-line labels, nudged apart so they never collide
+    const ends = series.map((s) => { let i = s.values.length - 1; while (i > 0 && s.values[i] == null) i--; return { s, yy: y(s.values[i] ?? 0) }; }).sort((a, b) => a.yy - b.yy);
+    for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 13) ends[i].yy = ends[i - 1].yy + 13;
+    ends.forEach((e) => { el("text", { x: m.l + iw + 8, y: e.yy + 4, style: `fill:${css("--text-primary")}` }, svg).textContent = e.s.name; });
+  }
+  const cross = el("line", { y1: m.t, y2: m.t + ih, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden" }, svg);
+  const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2, visibility: "hidden" }, svg));
+  const hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", (evt) => {
+    const r = svg.getBoundingClientRect(); const px = ((evt.clientX - r.left) / r.width) * W;
+    const i = Math.max(0, Math.min(labels.length - 1, Math.round(((px - m.l) / iw) * (labels.length - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    series.forEach((s, k) => { const v = s.values[i]; if (v == null) return dots[k].setAttribute("visibility", "hidden");
+      dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(v)); dots[k].setAttribute("visibility", "visible"); });
+    showTip(evt, monthLabel(labels[i]), series.map((s) => ({ label: s.name, value: tipFmt(s.values[i]), color: series.length > 1 ? s.color : null })));
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); });
+  if (table) tableView(container, ["Month", ...series.map((s) => s.name)], labels.map((lb, i) => [lb, ...series.map((s) => tipFmt(s.values[i]))]));
+}
+
+/* ----------------------------------------------------------------- horizontal bar chart */
+function barChart(container, { items, color, fmt = fmtN, tipRows, labelMax = 150 }) {
+  container.innerHTML = "";
+  const W = Math.max(container.clientWidth, 260), rowH = 26, labelW = Math.min(labelMax, W * 0.45);
+  const H = items.length * rowH + 6;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+  const maxV = Math.max(1e-9, ...items.map((d) => d.value));
+  const valW = 64, iw = W - labelW - valW - 8;
+  items.forEach((d, i) => {
+    const y0 = i * rowH + 4, bh = rowH - 10, w = Math.max(2, (d.value / maxV) * iw);
+    const g = el("g", {}, svg);
+    el("text", { x: labelW - 8, y: y0 + bh / 2 + 4, "text-anchor": "end", style: `fill:${css("--text-primary")}` }, g).textContent =
+      d.label.length > Math.floor(labelW / 6.3) ? d.label.slice(0, Math.floor(labelW / 6.3) - 1) + "…" : d.label;
+    const r = Math.min(4, bh / 2, w / 2);
+    el("path", { d: `M${labelW},${y0} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${bh - 2 * r} a${r},${r} 0 0 1 -${r},${r} h-${w - r} z`, fill: d.color || color }, g);
+    el("text", { x: labelW + w + 6, y: y0 + bh / 2 + 4 }, g).textContent = fmt(d.value);
+    const hit = el("rect", { x: 0, y: i * rowH, width: W, height: rowH, fill: "transparent" }, g);
+    hit.addEventListener("mousemove", (evt) => showTip(evt, d.label, tipRows ? tipRows(d) : [{ label: "Value", value: fmt(d.value) }]));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+/* ----------------------------------------------------------------- vertical column chart (time) */
+function columnChart(container, { labels, values, color, yFmt = fmtShortN, tipFmt = fmtN, height = 220, tipExtra }) {
+  container.innerHTML = "";
+  const W = Math.max(container.clientWidth, 280), H = height, m = { t: 10, r: 10, b: 26, l: 52 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, maxV = niceMax(Math.max(1e-9, ...values));
+  const slot = iw / labels.length, bw = Math.max(2, slot - 2);
+  const y = (v) => m.t + ih - (v / maxV) * ih;
+  for (let k = 0; k <= 4; k++) { const v = (maxV * k) / 4;
+    el("line", { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), stroke: k ? css("--grid") : css("--axis") }, svg);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = yFmt(v); }
+  const step = Math.ceil(labels.length / Math.max(2, Math.floor(iw / 64)));
+  labels.forEach((lb, i) => {
+    const x0 = m.l + i * slot + 1, h = Math.max(0, (values[i] / maxV) * ih), r = Math.min(4, bw / 2, h);
+    if (h > 0) el("path", { d: `M${x0},${m.t + ih} v-${h - r} a${r},${r} 0 0 1 ${r},-${r} h${bw - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${h - r} z`, fill: color }, svg);
+    if (i % step === 0 || i === labels.length - 1) el("text", { x: x0 + bw / 2, y: H - 8, "text-anchor": "middle" }, svg).textContent = monthLabel(lb);
+    const hit = el("rect", { x: m.l + i * slot, y: m.t, width: slot, height: ih, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", (evt) => showTip(evt, monthLabel(lb), [{ label: "Value", value: tipFmt(values[i]) }, ...(tipExtra ? tipExtra(i) : [])]));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  tableView(container, ["Month", "Value"], labels.map((lb, i) => [lb, tipFmt(values[i])]));
+}
+
+function renderTable(t, headers, rows) {
+  t.innerHTML = `<thead><tr>${headers.map((h) => `<th class="${h.n ? "n" : ""}">${esc(h.label)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map((r) => `<tr>${r.map((c, i) => `<td class="${headers[i].n ? "n" : ""}${headers[i].mono ? " mono" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+/* ----------------------------------------------------------------- state & filters */
+let D = null;
+const F = { period: "all", category: "All", region: "All", channel: "All", warehouse: "All" };
+let page = "exec";
+const CAT_ORDER = ["Electronics", "Home & Kitchen", "Sports & Outdoors", "Beauty", "Toys", "Office"];
+const CHANNELS = ["web", "mobile_app", "marketplace"];
+const CHANNEL_NAMES = { web: "Web", mobile_app: "Mobile app", marketplace: "Marketplace" };
+const CARRIERS = ["UPS", "FedEx", "USPS"];
+
+function allMonths() { return [...new Set(D.sales_monthly.map((r) => r.year_month))].sort(); }
+function periodMonths() {
+  const ms = allMonths(), last = ms[ms.length - 1];
+  if (F.period === "all") return ms;
+  if (F.period === "last12") return ms.slice(-12);
+  if (F.period === "last6") return ms.slice(-6);
+  if (F.period.startsWith("y")) return ms.filter((m) => m.startsWith(F.period.slice(1)));
+  return ms;
+}
+function salesRows(ignore = []) {
+  const ms = new Set(periodMonths());
+  return D.sales_monthly.filter((r) => ms.has(r.year_month)
+    && (ignore.includes("category") || F.category === "All" || r.category === F.category)
+    && (ignore.includes("region") || F.region === "All" || r.region === F.region)
+    && (ignore.includes("channel") || F.channel === "All" || r.channel === F.channel));
+}
+function orderRows() {   // order counts are exact only at order grain (region x channel), so category is not applied
+  const ms = new Set(periodMonths());
+  return D.orders_by_dims.filter((r) => ms.has(r.year_month) && (F.region === "All" || r.region === F.region) && (F.channel === "All" || r.channel === F.channel));
+}
+
+function fillSelect(sel, options, value) { sel.innerHTML = options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(""); sel.value = value; }
+function setupFilters() {
+  const years = [...new Set(allMonths().map((m) => m.slice(0, 4)))];
+  fillSelect($("fPeriod"), [["all", "All months"], ["last12", "Last 12 months"], ["last6", "Last 6 months"], ...years.map((y) => ["y" + y, y])], F.period);
+  fillSelect($("fCategory"), [["All", "All categories"], ...CAT_ORDER.map((c) => [c, c])], F.category);
+  const regions = [...new Set(D.sales_monthly.map((r) => r.region))].sort();
+  fillSelect($("fRegion"), [["All", "All regions"], ...regions.map((r) => [r, r])], F.region);
+  fillSelect($("fChannel"), [["All", "All channels"], ...CHANNELS.map((c) => [c, CHANNEL_NAMES[c]])], F.channel);
+  const whs = [...new Map(D.inventory_monthly.map((r) => [r.warehouse_code, r.warehouse_name])).entries()].sort();
+  fillSelect($("fWarehouse"), [["All", "All warehouses"], ...whs.map(([c, n]) => [c, `${c} ${n}`])], F.warehouse);
+  [["fPeriod", "period"], ["fCategory", "category"], ["fRegion", "region"], ["fChannel", "channel"], ["fWarehouse", "warehouse"]].forEach(([id, k]) =>
+    $(id).addEventListener("change", (e) => { F[k] = e.target.value; render(); }));
+  $("fReset").addEventListener("click", () => { Object.assign(F, { period: "all", category: "All", region: "All", channel: "All", warehouse: "All" }); setupFilters(); render(); });
+}
+function updateFilterVisibility() {
+  document.querySelectorAll("#filters [data-scope]").forEach((l) => {
+    const sc = l.dataset.scope;
+    l.hidden = !((sc === "sales" && (page === "exec" || page === "sales")) || (sc === "inv" && page === "inv"));
+  });
+  $("filters").hidden = page === "pipe";
+}
+function periodText() { const ms = periodMonths(); return ms.length ? `${monthLabel(ms[0])} to ${monthLabel(ms[ms.length - 1])}` : ""; }
+
+/* ----------------------------------------------------------------- pages */
+function renderExec() {
+  const rows = salesRows(), ms = periodMonths();
+  const net = sum(rows, (r) => r.net), margin = sum(rows, (r) => r.margin);
+  const orders = sum(orderRows(), (r) => r.orders);
+  $("kRev").textContent = fmtShortUSD(net); $("kRevCtx").textContent = periodText();
+  $("kOrders").textContent = fmtN(orders);
+  $("kOrdersCtx").textContent = F.category === "All" ? "All statuses, incl. cancelled and returned" : "Category filter not applied (orders span categories)";
+  $("kMargin").textContent = fmtPct(net ? margin / net : null); $("kMarginCtx").textContent = fmtShortUSD(margin) + " gross margin";
+  const sh = D.shipments_monthly.filter((r) => ms.includes(r.year_month));
+  const otd = sum(sh, (r) => r.on_time_rate * r.delivered) / Math.max(1, sum(sh, (r) => r.delivered));
+  $("kOtd").textContent = fmtPct(otd); $("kOtdCtx").textContent = fmtN(sum(sh, (r) => r.delivered)) + " delivered shipments";
+  const byM = groupSum(rows, (r) => r.year_month, (r) => r.net), byMm = groupSum(rows, (r) => r.year_month, (r) => r.margin);
+  lineChart($("cRevMonthly"), { labels: ms, series: [{ name: "Net revenue", color: css("--series-1"), values: ms.map((m) => byM.get(m) || 0) }], yFmt: fmtShortUSD, tipFmt: (v) => fmtUSD(v) });
+  lineChart($("cMarginMonthly"), { labels: ms, series: [{ name: "Gross margin %", color: css("--series-1"), values: ms.map((m) => byM.get(m) ? byMm.get(m) / byM.get(m) : null) }],
+    yFmt: (v) => (v * 100).toFixed(0) + "%", tipFmt: (v) => fmtPct(v), yMax: 0.6 });
+  const cat = groupSum(salesRows(["category"]), (r) => r.category, (r) => r.net);
+  barChart($("cRevCat"), { items: CAT_ORDER.map((c) => ({ label: c, value: cat.get(c) || 0, color: F.category === "All" || F.category === c ? css("--series-1") : css("--axis") })),
+    fmt: fmtShortUSD, tipRows: (d) => [{ label: "Net revenue", value: fmtUSD(d.value) }] });
+  const reg = groupSum(salesRows(["region"]), (r) => r.region, (r) => r.net);
+  barChart($("cRevRegion"), { items: [...reg.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: F.region === "All" || F.region === k ? css("--series-1") : css("--axis") })),
+    fmt: fmtShortUSD, tipRows: (d) => [{ label: "Net revenue", value: fmtUSD(d.value) }] });
+}
+
+function renderSales() {
+  const rows = salesRows(), ms = periodMonths(), ords = orderRows();
+  const net = sum(rows, (r) => r.net), revOrders = sum(ords, (r) => r.revenue_orders);
+  $("kAov").textContent = F.category === "All" ? fmtUSD(revOrders ? net / revOrders : null, 2) : "–";
+  $("kUnits").textContent = fmtN(sum(rows, (r) => r.units)); $("kUnitsCtx").textContent = periodText();
+  const disc = sum(rows, (r) => r.discounts), gross = sum(rows, (r) => r.gross);
+  $("kDisc").textContent = fmtShortUSD(disc); $("kDiscCtx").textContent = fmtPct(gross ? disc / gross : null) + " of gross sales";
+  const ret = sum(ords, (r) => r.returned_orders), all = sum(ords, (r) => r.orders);
+  $("kRet").textContent = fmtN(ret); $("kRetCtx").textContent = fmtPct(all ? ret / all : null) + " of orders (incl. June status updates)";
+  const chRows = salesRows(["channel"]);
+  const ser = CHANNELS.map((c, i) => { const g = groupSum(chRows.filter((r) => r.channel === c), (r) => r.year_month, (r) => r.net);
+    return { name: CHANNEL_NAMES[c], color: css(SERIES[i]), values: ms.map((m) => g.get(m) || 0) }; })
+    .filter((s, i) => F.channel === "All" || CHANNELS[i] === F.channel);
+  lineChart($("cChannel"), { labels: ms, series: ser, yFmt: fmtShortUSD, tipFmt: (v) => fmtUSD(v) });
+  const ms2 = new Set(ms);
+  const chOrders = groupSum(D.orders_by_dims.filter((r) => ms2.has(r.year_month) && (F.region === "All" || r.region === F.region)), (r) => r.channel, (r) => r.orders);
+  barChart($("cChannelOrders"), { items: CHANNELS.map((c, i) => ({ label: CHANNEL_NAMES[c], value: chOrders.get(c) || 0, color: F.channel === "All" || F.channel === c ? css(SERIES[i]) : css("--axis") })) });
+  renderTable($("tTop"), [{ label: "#" }, { label: "SKU" }, { label: "Product" }, { label: "Category" }, { label: "Brand" }, { label: "Units", n: 1 }, { label: "Net revenue", n: 1 }, { label: "Margin", n: 1 }],
+    D.top_products.map((p, i) => [i + 1, esc(p.sku), esc(p.product_name), esc(p.category), esc(p.brand), fmtN(p.units), fmtUSD(p.net), fmtPct(p.margin_pct)]));
+}
+
+function invRows() {
+  const ms = new Set(periodMonths());
+  return D.inventory_monthly.filter((r) => ms.has(r.year_month) && (F.warehouse === "All" || r.warehouse_code === F.warehouse));
+}
+function renderInv() {
+  const rows = invRows();
+  const months = [...new Set(rows.map((r) => r.year_month))].sort(), last = months[months.length - 1];
+  const latest = rows.filter((r) => r.year_month === last);
+  $("kInvVal").textContent = fmtShortUSD(sum(latest, (r) => r.value)); $("kInvValCtx").textContent = last ? "Month-end " + monthLabel(last) : "";
+  $("kInvUnits").textContent = fmtN(sum(latest, (r) => r.units)); $("kInvUnitsCtx").textContent = fmtN(sum(latest, (r) => r.sku_locations)) + " SKU-locations tracked";
+  const below = sum(latest, (r) => r.below_reorder), locs = sum(latest, (r) => r.sku_locations);
+  $("kBelow").textContent = fmtN(below); $("kBelowCtx").textContent = fmtPct(locs ? below / locs : null) + " of SKU-locations";
+  $("kStockout").textContent = fmtN(sum(latest, (r) => r.stockouts)); $("kStockoutCtx").textContent = "Zero units on hand";
+  const byM = groupSum(rows, (r) => r.year_month, (r) => r.value);
+  lineChart($("cInvTrend"), { labels: months, series: [{ name: "Inventory value", color: css("--series-1"), values: months.map((m) => byM.get(m) || 0) }], yFmt: fmtShortUSD, tipFmt: (v) => fmtUSD(v) });
+  const allWh = D.inventory_monthly.filter((r) => r.year_month === last);
+  const byWh = groupSum(allWh, (r) => r.warehouse_code + " " + r.warehouse_name, (r) => r.value);
+  barChart($("cInvWh"), { items: [...byWh.entries()].sort().map(([k, v]) => ({ label: k, value: v, color: F.warehouse === "All" || k.startsWith(F.warehouse) ? css("--series-1") : css("--axis") })), fmt: fmtShortUSD,
+    tipRows: (d) => [{ label: "Inventory value", value: fmtUSD(d.value) }] });
+  const byCat = groupSum(latest, (r) => r.category, (r) => r.value);
+  barChart($("cInvCat"), { items: CAT_ORDER.map((c) => ({ label: c, value: byCat.get(c) || 0 })), color: css("--series-1"), fmt: fmtShortUSD, tipRows: (d) => [{ label: "Inventory value", value: fmtUSD(d.value) }] });
+  const wh = new Map();
+  allWh.forEach((r) => { const k = r.warehouse_code; const o = wh.get(k) || { name: r.warehouse_name, value: 0, units: 0, locs: 0, below: 0, out: 0 };
+    o.value += r.value; o.units += r.units; o.locs += r.sku_locations; o.below += r.below_reorder; o.out += r.stockouts; wh.set(k, o); });
+  renderTable($("tWh"), [{ label: "Warehouse" }, { label: "Value", n: 1 }, { label: "Units", n: 1 }, { label: "Below reorder", n: 1 }, { label: "Stockouts", n: 1 }],
+    [...wh.entries()].sort().map(([k, o]) => [`${esc(k)} ${esc(o.name)}`, fmtUSD(o.value), fmtN(o.units), `${fmtN(o.below)} (${fmtPct(o.below / o.locs, 0)})`, fmtN(o.out)]));
+}
+
+function renderSupply() {
+  const ms = periodMonths(), msS = new Set(ms);
+  const po = D.po_monthly.filter((r) => msS.has(r.year_month));
+  const spend = sum(po, (r) => r.spend_usd);
+  $("kSpend").textContent = fmtShortUSD(spend); $("kSpendCtx").textContent = fmtN(sum(po, (r) => r.purchase_orders)) + " POs, " + fmtN(sum(po, (r) => r.open_pos)) + " still open";
+  const weighted = (rows, rate, w) => { const ww = sum(rows.filter((r) => r[rate] != null), (r) => r[w]); return ww ? sum(rows.filter((r) => r[rate] != null), (r) => r[rate] * r[w]) / ww : null; };
+  $("kPoOt").textContent = fmtPct(weighted(po, "on_time_rate", "purchase_orders"));
+  $("kLead").textContent = fmtN(weighted(po, "avg_lead_time_days", "purchase_orders"), 1) + " days";
+  const sh = D.shipments_monthly.filter((r) => msS.has(r.year_month));
+  $("kTransit").textContent = fmtN(weighted(sh, "avg_transit_days", "delivered"), 1) + " days";
+  const poBy = new Map(po.map((r) => [r.year_month, r]));
+  columnChart($("cPoSpend"), { labels: ms, values: ms.map((m) => poBy.get(m)?.spend_usd || 0), color: css("--series-1"), yFmt: fmtShortUSD, tipFmt: (v) => fmtUSD(v),
+    tipExtra: (i) => [{ label: "POs", value: fmtN(poBy.get(ms[i])?.purchase_orders) }] });
+  lineChart($("cPoOt"), { labels: ms, series: [{ name: "On-time rate", color: css("--series-1"), values: ms.map((m) => poBy.get(m)?.on_time_rate ?? null) }],
+    yFmt: (v) => (v * 100).toFixed(0) + "%", tipFmt: (v) => fmtPct(v), yMax: 1 });
+  const ser = CARRIERS.map((c, i) => { const g = new Map(sh.filter((r) => r.carrier === c).map((r) => [r.year_month, r.on_time_rate]));
+    return { name: c, color: css(SERIES[i]), values: ms.map((m) => g.get(m) ?? null) }; });
+  lineChart($("cCarrierOt"), { labels: ms, series: ser, yFmt: (v) => (v * 100).toFixed(0) + "%", tipFmt: (v) => fmtPct(v), yMax: 1 });
+  const vol = groupSum(sh, (r) => r.carrier, (r) => r.shipments), cost = groupSum(sh, (r) => r.carrier, (r) => r.shipping_cost_usd);
+  barChart($("cCarrierVol"), { items: CARRIERS.map((c, i) => ({ label: c, value: vol.get(c) || 0, color: css(SERIES[i]) })),
+    tipRows: (d) => [{ label: "Shipments", value: fmtN(d.value) }, { label: "Shipping cost", value: fmtUSD(cost.get(d.label)) }] });
+  renderTable($("tSup"), [{ label: "Supplier" }, { label: "Country" }, { label: "POs", n: 1 }, { label: "Spend", n: 1 }, { label: "On-time", n: 1 }, { label: "Lead time (actual / quoted)", n: 1 }, { label: "Fill rate", n: 1 }],
+    D.supplier_performance.slice(0, 25).map((s) => [`<span class="mono">${esc(s.supplier_id)}</span> ${esc(s.supplier_name)}`, esc(s.country), fmtN(s.purchase_orders), fmtUSD(s.spend),
+      fmtPct(s.on_time_rate), `${fmtN(s.lead_time, 1)} / ${fmtN(s.quoted_lead_time)} days`, fmtPct(s.fill_rate)]));
+}
+
+function statusCell(st, sev) {
+  const cls = st === "pass" ? "pass" : sev === "warn" ? "warn" : "fail";
+  const label = st === "pass" ? "Pass" : sev === "warn" ? "Warning" : "Fail";
+  return `<span class="status ${cls}">${label}</span>`;
+}
+function renderPipe() {
+  const runs = D.pipeline_runs.filter((r) => r.status !== "running");
+  const ok = runs.filter((r) => r.status === "success").length;
+  $("kRuns").textContent = fmtN(runs.length); $("kRunsCtx").textContent = `${ok} succeeded, ${runs.length - ok} failed (incl. recovery demo)`;
+  const ing = D.ingestion_tasks;
+  const loaded = sum(ing, (t) => t.records_loaded), secs = sum(ing.filter((t) => t.records_loaded > 0), (t) => t.duration_s);
+  $("kIngested").textContent = fmtN(loaded); $("kIngestedCtx").textContent = secs ? `${fmtN(loaded / secs * 60)} records/min while loading` : "";
+  const dq = D.dq_latest, passed = dq.filter((c) => c.status === "pass").length;
+  const errs = dq.filter((c) => c.status === "fail" && c.severity === "error").length, warns = dq.filter((c) => c.status === "fail" && c.severity === "warn").length;
+  $("kDq").textContent = `${passed} / ${dq.length}`; $("kDqCtx").textContent = `passed; ${errs} errors, ${warns} warnings (expected: injected issues)`;
+  const rej = sum(D.quarantine, (q) => q.records);
+  $("kRej").textContent = fmtN(rej);
+  const bench = D.benchmarks; $("kRejCtx").textContent = bench ? `${bench.failed_record_pct.pct}% of raw records, all injected on purpose` : "Quarantined, not loaded";
+  // ingestion tasks as columns (one per task run with data)
+  const withData = ing.filter((t) => t.records_extracted > 0 || t.status === "failed");
+  const srcs = [...new Set(withData.map((t) => t.source))];
+  const box = $("cIngest"); box.innerHTML = "";
+  legend(box, srcs.map((s, i) => ({ name: s, color: css(SERIES[i]) })));
+  const W = Math.max(box.clientWidth, 280), H = 220, m = { t: 10, r: 10, b: 20, l: 52 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, box);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, maxV = niceMax(Math.max(1, ...withData.map((t) => t.records_loaded)));
+  const slot = iw / Math.max(1, withData.length), bw = Math.max(2, Math.min(28, slot - 2));
+  for (let k = 0; k <= 4; k++) { const v = maxV * k / 4, yy = m.t + ih - (v / maxV) * ih;
+    el("line", { x1: m.l, x2: m.l + iw, y1: yy, y2: yy, stroke: k ? css("--grid") : css("--axis") }, svg);
+    el("text", { x: m.l - 8, y: yy + 4, "text-anchor": "end" }, svg).textContent = fmtShortN(v); }
+  withData.forEach((t, i) => {
+    const h = (t.records_loaded / maxV) * ih, x0 = m.l + i * slot + (slot - bw) / 2, c = css(SERIES[srcs.indexOf(t.source)]);
+    if (t.status === "failed") el("text", { x: x0 + bw / 2, y: m.t + ih - 4, "text-anchor": "middle", style: `fill:${css("--critical")};font-weight:700` }, svg).textContent = "✕";
+    else if (h > 0) { const r = Math.min(4, bw / 2, h);
+      el("path", { d: `M${x0},${m.t + ih} v-${h - r} a${r},${r} 0 0 1 ${r},-${r} h${bw - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${h - r} z`, fill: c }, svg); }
+    const hit = el("rect", { x: m.l + i * slot, y: m.t, width: slot, height: ih, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", (evt) => showTip(evt, `${t.source} (${t.status})`, [
+      { label: "Run", value: t.run_id.slice(0, 34) }, { label: "Extracted", value: fmtN(t.records_extracted) }, { label: "Loaded", value: fmtN(t.records_loaded) },
+      { label: "Rejected", value: fmtN(t.records_rejected) }, { label: "API calls", value: fmtN(t.api_calls) }, { label: "Seconds", value: fmtN(t.duration_s, 2) }]));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("text", { x: m.l, y: H - 4 }, svg).textContent = "✕ = failed task (source outage, recovered on the next run)";
+  barChart($("cQuar"), { labelMax: 210, items: D.quarantine.map((q) => ({ label: q.reason, value: q.records, q })), color: css("--series-2"),
+    tipRows: (d) => [{ label: "Source", value: d.q.source }, { label: "Layer", value: d.q.layer }, { label: "Records", value: fmtN(d.value) }] });
+  $("dqNote").textContent = `${passed} passed, ${errs} error-level failures, ${warns} warnings. Warnings count the deliberately injected problems that were caught and quarantined.`;
+  renderTable($("tDq"), [{ label: "Check" }, { label: "Layer" }, { label: "Status" }, { label: "Failing rows", n: 1 }, { label: "What it checks" }],
+    dq.map((c) => [`<span class="mono">${esc(c.check_name)}</span>`, esc(c.layer), statusCell(c.status, c.severity), fmtN(c.failed_rows), esc(c.details)]));
+  const b = $("bench");
+  if (!bench) b.innerHTML = '<p class="note">Benchmarks not run yet.</p>';
+  else {
+    const lm = bench.raw_load_insert_vs_copy, pd = bench.pandas_date_format_detection, sv = bench.marts_build_staging_view_vs_table,
+      fi = bench.dbt_full_vs_incremental_drop_2, qp = bench.query_performance, ap = bench.api_page_size;
+    const rows = [
+      ["Raw load, 18.8K API documents", `row-by-row INSERT ${lm.insert.median_s}s`, `COPY ${lm.copy.median_s}s`, `${lm.speedup_x}x`],
+      pd.speedup_x >= 1
+        ? [`Pandas date-format detection, ${fmtShortN(pd.values)} values`, `row-wise apply ${pd.rowwise_apply.median_s}s`, `vectorized ${pd.vectorized.median_s}s`, `${pd.speedup_x}x`]
+        : [`Pandas date-format detection, ${fmtShortN(pd.values)} values (vectorizing was slower, so it was not used)`, `vectorized ${pd.vectorized.median_s}s`, `row-wise apply ${pd.rowwise_apply.median_s}s`, `${(1 / pd.speedup_x).toFixed(1)}x`],
+      ["Rebuild 2 fact tables", `staging as views ${sv.staging_as_view.median_s}s`, `staging as tables ${sv.staging_as_table.median_s}s`, `${sv.speedup_x}x`],
+      ["dbt build after drop 2", `full refresh ${fi.full_refresh_seconds}s`, `incremental ${fi.incremental_seconds}s`, `${fi.speedup_x}x`],
+      ["Single-order lookup", `no index ${qp.without_indexes.single_order_lookup.median_ms}ms`, `indexed ${qp.with_indexes.single_order_lookup.median_ms}ms`,
+        `${(qp.without_indexes.single_order_lookup.median_ms / qp.with_indexes.single_order_lookup.median_ms).toFixed(1)}x`],
+      ["Dashboard query (month x category)", `star schema ${qp.dashboard_query_star_schema.median_ms}ms`, `reporting table ${qp.dashboard_query_reporting_table.median_ms}ms`,
+        `${(qp.dashboard_query_star_schema.median_ms / qp.dashboard_query_reporting_table.median_ms).toFixed(1)}x`],
+      ["Full API pull (rate limit 20/s)", `page 100: ${ap.page_size_100.api_calls} calls, ${ap.page_size_100.median_s}s`, `page 1000: ${ap.page_size_1000.api_calls} calls, ${ap.page_size_1000.median_s}s`,
+        `${(ap.page_size_100.median_s / ap.page_size_1000.median_s).toFixed(1)}x`],
+    ];
+    b.innerHTML = `<table><thead><tr><th>Test</th><th>Before</th><th>After</th><th class="n">Faster</th></tr></thead><tbody>${
+      rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n"><strong>${esc(r[3])}</strong></td></tr>`).join("")}</tbody></table>
+      <p class="note" style="margin-top:8px">${esc(bench.machine.cpus)} CPUs, PostgreSQL ${esc(bench.machine.postgres)}, measured ${esc(bench.started_at.slice(0, 10))}</p>`;
+  }
+  barChart($("cDbt"), { items: D.dbt_models.slice(0, 10).map((d) => ({ label: d.task_name.replace("dbt:", ""), value: d.avg_seconds, d })), color: css("--series-1"),
+    fmt: (v) => v.toFixed(2) + "s", tipRows: (x) => [{ label: "Average", value: x.value.toFixed(3) + " s" }, { label: "Runs", value: fmtN(x.d.runs) }, { label: "Rows (last)", value: fmtN(x.d.rows_last) }] });
+  renderTable($("tRuns"), [{ label: "Started (UTC)" }, { label: "Pipeline" }, { label: "Trigger" }, { label: "Status" }, { label: "Seconds", n: 1 }, { label: "Loaded", n: 1 }, { label: "Rejected", n: 1 }],
+    [...runs].reverse().map((r) => [esc(r.started_at.slice(0, 19).replace("T", " ")), esc(r.pipeline), esc(r.trigger_type),
+      statusCell(r.status === "success" ? "pass" : "fail", "error"), fmtN(r.duration_s, 1), fmtN(r.records_loaded), fmtN(r.records_rejected)]));
+  renderTable($("tAlerts"), [{ label: "When (UTC)" }, { label: "Component" }, { label: "Severity" }, { label: "Message" }],
+    D.alerts.map((a) => [esc(a.created_at.slice(5, 16).replace("T", " ")), `<span class="mono">${esc(a.component)}</span>`, statusCell("fail", a.severity === "warn" ? "warn" : "error"), esc(a.message.slice(0, 140))]));
+  renderTable($("tHealth"), [{ label: "Source" }, { label: "Status" }, { label: "Latency", n: 1 }, { label: "Checked (UTC)" }],
+    D.source_health.map((h) => [esc(h.source), statusCell(h.available ? "pass" : "fail", "error"), fmtN(h.latency_ms, 1) + " ms", esc(h.checked_at.slice(0, 19).replace("T", " "))]));
+  renderTable($("tCounts"), [{ label: "Table" }, { label: "Rows", n: 1 }], D.warehouse_counts.map((c) => [`<span class="mono">marts.${esc(c.tbl)}</span>`, fmtN(c.n)]));
+}
+
+function render() {
+  updateFilterVisibility();
+  ({ exec: renderExec, sales: renderSales, inv: renderInv, supply: renderSupply, pipe: renderPipe })[page]();
+}
+
+function showPage(p) {
+  page = p;
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.page === p));
+  document.querySelectorAll("main section").forEach((s) => (s.hidden = s.dataset.page !== p));
+  try { history.replaceState(null, "", "#" + p); } catch (e) { /* preview frames */ }
+  render();
+}
+
+/* theme toggle: OS default, button overrides */
+$("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem("rdp-theme", document.documentElement.dataset.theme); } catch (e) { /* storage unavailable */ }
+  render();
+});
+try { const t = localStorage.getItem("rdp-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* storage unavailable */ }
+
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+
+fetch("data/dashboard_data.json").then((r) => r.json()).then((data) => {
+  D = data;
+  $("genTime").textContent = "Data refreshed " + data.meta.generated_at.replace("T", " ").replace("+00:00", " UTC") + ".";
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => showPage(b.dataset.page)));
+  setupFilters();
+  const h = location.hash.slice(1);
+  showPage(["exec", "sales", "inv", "supply", "pipe"].includes(h) ? h : "exec");
+}).catch((e) => { document.querySelector("main").innerHTML = `<p>Could not load dashboard data: ${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

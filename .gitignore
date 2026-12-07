@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.airflow/
+data/generated/
+data/landing/
+data/api_store/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+.pytest_cache/

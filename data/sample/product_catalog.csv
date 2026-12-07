@@ -1,0 +1,6 @@
+product_id,sku,product_name,category,subcategory,brand,supplier_id,unit_cost,list_price,currency,updated_at
+P00001,EL-00001,Vela Charger Mini 1,Electronics,Chargers,Willow,SUP0157,5.77,9.52,USD,2023-03-04 00:00:00
+P00002,HK-00002,Ironwood Storage Max 2,Home & Kitchen,Storage,Summit,SUP0174,34.52,80.93,USD,2023-06-05 00:00:00
+P00003,SO-00003,Brightside Camping X 3,Sports & Outdoors,Team Sports,Meridian,SUP0065,59.19,83.15,USD,2024-02-18 00:00:00
+P00004,BE-00004,Kinetic Hair Care Mini 4,Beauty,Skincare,Summit,SUP0132,19.35,29.12,USD,2024-08-19 00:00:00
+P00005,TY-00005,Northpeak Doll Plus 5,Toys,Dolls,Orbit,SUP0096,4.95,7.91,USD,2024-04-19 00:00:00

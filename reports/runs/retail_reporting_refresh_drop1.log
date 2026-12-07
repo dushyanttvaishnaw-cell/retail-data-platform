@@ -1,0 +1,75 @@
+/home/claude/envs/af/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-06T17:20:02.140-0800] {dagbag.py:588} INFO - Filling up the DagBag from /home/claude/retail-data-platform/airflow/dags
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+[2026-12-06T17:20:02.233-0800] {dag.py:4435} INFO - dagrun id: retail_reporting_refresh
+[2026-12-06T17:20:02.240-0800] {dag.py:4451} INFO - created dagrun <DagRun retail_reporting_refresh @ 2026-12-07 01:20:01+00:00: manual__2026-12-07T01:20:01+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-06T17:20:02.253-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=refresh_reporting_views map_index=-1
+[2026-12-06T17:20:02.254-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_reporting_refresh.refresh_reporting_views manual__2026-12-07T01:20:01+00:00 [scheduled]>
+[2026-12-06 17:20:02,292] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_reporting_refresh' AIRFLOW_CTX_TASK_ID='refresh_reporting_views' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:01+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:01+00:00'
+[2026-12-06T17:20:02.292-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_reporting_refresh' AIRFLOW_CTX_TASK_ID='refresh_reporting_views' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:01+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:01+00:00'
+[2026-12-06T17:20:02.293-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:02,304 INFO dbt running /home/claude/envs/dbt/bin/dbt run --select reporting --project-dir /home/claude/retail-data-platform/dbt
+2026-12-06 17:20:05,392 INFO dbt dbt finished in 3.09s (exit 0)
+01:20:03  
+01:20:03  Concurrency: 4 threads (target='dev')
+01:20:03  
+01:20:04  1 of 8 START sql table model reporting.rpt_dq_latest ........................... [RUN]
+01:20:04  2 of 8 START sql table model reporting.rpt_inventory_monthly ................... [RUN]
+01:20:04  3 of 8 START sql table model reporting.rpt_pipeline_runs ....................... [RUN]
+01:20:04  4 of 8 START sql table model reporting.rpt_purchase_orders_monthly ............. [RUN]
+01:20:04  2 of 8 OK created sql table model reporting.rpt_inventory_monthly .............. [SELECT 612 in 0.20s]
+01:20:04  3 of 8 OK created sql table model reporting.rpt_pipeline_runs .................. [SELECT 5 in 0.20s]
+01:20:04  1 of 8 OK created sql table model reporting.rpt_dq_latest ...................... [SELECT 23 in 0.21s]
+01:20:04  5 of 8 START sql table model reporting.rpt_sales_monthly ....................... [RUN]
+01:20:04  4 of 8 OK created sql table model reporting.rpt_purchase_orders_monthly ........ [SELECT 17 in 0.21s]
+01:20:04  6 of 8 START sql table model reporting.rpt_shipments_monthly ................... [RUN]
+01:20:04  7 of 8 START sql table model reporting.rpt_supplier_performance ................ [RUN]
+01:20:04  8 of 8 START sql table model reporting.rpt_top_products ........................ [RUN]
+01:20:04  7 of 8 OK created sql table model reporting.rpt_supplier_performance ........... [SELECT 200 in 0.09s]
+01:20:04  6 of 8 OK created sql table model reporting.rpt_shipments_monthly .............. [SELECT 51 in 0.12s]
+01:20:04  8 of 8 OK created sql table model reporting.rpt_top_products ................... [SELECT 4942 in 0.16s]
+01:20:04  5 of 8 OK created sql table model reporting.rpt_sales_monthly .................. [SELECT 1782 in 0.27s]
+01:20:04  
+01:20:04  Finished running 8 table models in 0 hours 0 minutes and 0.73 seconds (0.73s).
+01:20:04  
+01:20:04  Completed successfully
+01:20:04  
+01:20:04  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+[2026-12-06 17:20:05,399] {python.py:240} INFO - Done. Returned value was: 3.09
+[2026-12-06T17:20:05.399-0800] {python.py:240} INFO - Done. Returned value was: 3.09
+[2026-12-06T17:20:05.412-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:05.412-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_reporting_refresh, task_id=refresh_reporting_views, run_id=manual__2026-12-07T01:20:01+00:00, execution_date=20261207T012001, start_date=, end_date=20261207T012005
+[2026-12-06T17:20:05.422-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=refresh_reporting_views map_index=-1
+[2026-12-06T17:20:05.436-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=monitoring_report map_index=-1
+[2026-12-06T17:20:05.436-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_reporting_refresh.monitoring_report manual__2026-12-07T01:20:01+00:00 [scheduled]>
+[2026-12-06 17:20:05,453] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_reporting_refresh' AIRFLOW_CTX_TASK_ID='monitoring_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:01+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:01+00:00'
+[2026-12-06T17:20:05.453-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_reporting_refresh' AIRFLOW_CTX_TASK_ID='monitoring_report' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:01+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:01+00:00'
+[2026-12-06T17:20:05.453-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:05,520 INFO monitoring monitoring report written: {'pipeline_runs': 4, 'success_rate_pct': 100.0, 'failed_runs': 0, 'records_loaded_total': 67160, 'records_rejected_total': 25, 'open_alerts': 0, 'sources_down': []}
+[2026-12-06 17:20:05,520] {python.py:240} INFO - Done. Returned value was: {'pipeline_runs': 4, 'success_rate_pct': 100.0, 'failed_runs': 0, 'records_loaded_total': 67160, 'records_rejected_total': 25, 'open_alerts': 0, 'sources_down': []}
+[2026-12-06T17:20:05.520-0800] {python.py:240} INFO - Done. Returned value was: {'pipeline_runs': 4, 'success_rate_pct': 100.0, 'failed_runs': 0, 'records_loaded_total': 67160, 'records_rejected_total': 25, 'open_alerts': 0, 'sources_down': []}
+[2026-12-06T17:20:05.529-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:05.529-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_reporting_refresh, task_id=monitoring_report, run_id=manual__2026-12-07T01:20:01+00:00, execution_date=20261207T012001, start_date=, end_date=20261207T012005
+[2026-12-06T17:20:05.540-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=monitoring_report map_index=-1
+[2026-12-06T17:20:05.552-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=export_dashboard_data map_index=-1
+[2026-12-06T17:20:05.552-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_reporting_refresh.export_dashboard_data manual__2026-12-07T01:20:01+00:00 [scheduled]>
+[2026-12-06 17:20:05,572] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_reporting_refresh' AIRFLOW_CTX_TASK_ID='export_dashboard_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:01+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:01+00:00'
+[2026-12-06T17:20:05.572-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_reporting_refresh' AIRFLOW_CTX_TASK_ID='export_dashboard_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:01+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:01+00:00'
+[2026-12-06T17:20:05.572-0800] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-06 17:20:05,985] {python.py:240} INFO - Done. Returned value was: {'path': '/home/claude/retail-data-platform/dashboards/site/data/dashboard_data.json', 'bytes': 650379}
+[2026-12-06T17:20:05.985-0800] {python.py:240} INFO - Done. Returned value was: {'path': '/home/claude/retail-data-platform/dashboards/site/data/dashboard_data.json', 'bytes': 650379}
+[2026-12-06T17:20:05.999-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:06.000-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_reporting_refresh, task_id=export_dashboard_data, run_id=manual__2026-12-07T01:20:01+00:00, execution_date=20261207T012001, start_date=, end_date=20261207T012006
+[2026-12-06T17:20:06.006-0800] {manager.py:96} WARNING - DatasetModel Dataset(uri='postgres://warehouse/retail_dw/reporting', extra=None) not found
+[2026-12-06T17:20:06.016-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=export_dashboard_data map_index=-1
+[2026-12-06T17:20:06.019-0800] {dagrun.py:854} INFO - Marking run <DagRun retail_reporting_refresh @ 2026-12-07 01:20:01+00:00: manual__2026-12-07T01:20:01+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-06T17:20:06.019-0800] {dagrun.py:905} INFO - DagRun Finished: dag_id=retail_reporting_refresh, execution_date=2026-12-07 01:20:01+00:00, run_id=manual__2026-12-07T01:20:01+00:00, run_start_date=2026-12-07 01:20:01+00:00, run_end_date=2026-12-07 01:20:06.019598+00:00, run_duration=5.019598, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-07 01:20:01+00:00, data_interval_end=2026-12-07 01:20:01+00:00, dag_hash=None

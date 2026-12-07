@@ -1,0 +1,43 @@
+{
+ "carrier": "FedEx",
+ "exported_at": "2025-01-28T23:00:00Z",
+ "date_format": "us_text",
+ "shipments": [
+  {
+   "tracking_number": "FE8737997357",
+   "order_id": "SO-0012014",
+   "origin_warehouse": "WH05",
+   "shipped_at": "01/10/2025 08:39",
+   "promised_date": "2025-01-13",
+   "delivered_at": "01/12/2025 10:39",
+   "status": "delivered",
+   "destination": {
+    "city": "Los Angeles",
+    "state": "CA"
+   },
+   "cost": {
+    "amount": 10.31,
+    "currency": "USD"
+   },
+   "weight_kg": 12.57
+  },
+  {
+   "tracking_number": "FE4255218522",
+   "order_id": "SO-0019456",
+   "origin_warehouse": "WH01",
+   "shipped_at": "01/16/2025 03:44",
+   "promised_date": "2025-01-21",
+   "delivered_at": "01/18/2025 13:44",
+   "status": "delivered",
+   "destination": {
+    "city": "Nashville",
+    "state": "TN"
+   },
+   "cost": {
+    "amount": 6.95,
+    "currency": "USD"
+   },
+   "weight_kg": 13.86
+  }
+ ]
+}

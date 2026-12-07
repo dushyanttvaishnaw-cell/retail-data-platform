@@ -1,0 +1,115 @@
+/home/claude/envs/af/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-06T17:20:10.997-0800] {dagbag.py:588} INFO - Filling up the DagBag from /home/claude/retail-data-platform/airflow/dags
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+[2026-12-06T17:20:11.061-0800] {dag.py:4435} INFO - dagrun id: retail_ingestion
+[2026-12-06T17:20:11.069-0800] {dag.py:4451} INFO - created dagrun <DagRun retail_ingestion @ 2026-12-07 01:20:10+00:00: manual__2026-12-07T01:20:10+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-06T17:20:11.087-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=start_run map_index=-1
+[2026-12-06T17:20:11.088-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.start_run manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:11,125] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='start_run' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.125-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='start_run' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.126-0800] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-06 17:20:11,135] {python.py:240} INFO - Done. Returned value was: retail_ingestion__manual__2026-12-07T01:20:10+00:00
+[2026-12-06T17:20:11.135-0800] {python.py:240} INFO - Done. Returned value was: retail_ingestion__manual__2026-12-07T01:20:10+00:00
+[2026-12-06T17:20:11.142-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:11.143-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=start_run, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012011
+[2026-12-06T17:20:11.150-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=start_run map_index=-1
+[2026-12-06T17:20:11.164-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=check_sources map_index=-1
+[2026-12-06T17:20:11.164-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.check_sources manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:11,180] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='check_sources' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.180-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='check_sources' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.180-0800] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-06 17:20:11,572] {python.py:240} INFO - Done. Returned value was: {'sales_api': True, 'crm': True, 'inventory': True, 'erp': True, 'products': True, 'logistics': True}
+[2026-12-06T17:20:11.572-0800] {python.py:240} INFO - Done. Returned value was: {'sales_api': True, 'crm': True, 'inventory': True, 'erp': True, 'products': True, 'logistics': True}
+[2026-12-06T17:20:11.585-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:11.586-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=check_sources, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012011
+[2026-12-06T17:20:11.594-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=check_sources map_index=-1
+[2026-12-06T17:20:11.612-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_inventory map_index=-1
+[2026-12-06T17:20:11.612-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.ingest_inventory manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:11,633] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_inventory' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.633-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_inventory' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.634-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:11,689 INFO ingestion task done task="ingest_inventory" extracted=1036 loaded=1036 rejected=0 api_calls=0 seconds=0.05
+[2026-12-06 17:20:11,689] {python.py:240} INFO - Done. Returned value was: {'loaded': 1036, 'rejected': 0}
+[2026-12-06T17:20:11.689-0800] {python.py:240} INFO - Done. Returned value was: {'loaded': 1036, 'rejected': 0}
+[2026-12-06T17:20:11.699-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:11.699-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=ingest_inventory, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012011
+[2026-12-06T17:20:11.706-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_inventory map_index=-1
+[2026-12-06T17:20:11.706-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_erp map_index=-1
+[2026-12-06T17:20:11.706-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.ingest_erp manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:11,726] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_erp' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.726-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_erp' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.726-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:11,850 INFO ingestion task done task="ingest_erp" extracted=985 loaded=985 rejected=0 api_calls=0 seconds=0.12
+[2026-12-06 17:20:11,850] {python.py:240} INFO - Done. Returned value was: {'loaded': 985, 'rejected': 0}
+[2026-12-06T17:20:11.850-0800] {python.py:240} INFO - Done. Returned value was: {'loaded': 985, 'rejected': 0}
+[2026-12-06T17:20:11.859-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:11.859-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=ingest_erp, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012011
+[2026-12-06T17:20:11.868-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_erp map_index=-1
+[2026-12-06T17:20:11.869-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_products map_index=-1
+[2026-12-06T17:20:11.869-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.ingest_products manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:11,885] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_products' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.885-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_products' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.885-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:11,934 INFO ingestion task done task="ingest_products" extracted=640 loaded=640 rejected=0 api_calls=0 seconds=0.05
+[2026-12-06 17:20:11,934] {python.py:240} INFO - Done. Returned value was: {'loaded': 640, 'rejected': 0}
+[2026-12-06T17:20:11.934-0800] {python.py:240} INFO - Done. Returned value was: {'loaded': 640, 'rejected': 0}
+[2026-12-06T17:20:11.940-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:11.940-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=ingest_products, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012011
+[2026-12-06T17:20:11.946-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_products map_index=-1
+[2026-12-06T17:20:11.946-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_sales_api map_index=-1
+[2026-12-06T17:20:11.946-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.ingest_sales_api manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:11,963] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_sales_api' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.963-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_sales_api' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:11.963-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:12,007 WARNING sales_api_client retrying page=6 attempt=1 error="HTTP 500" sleep_s=0.5
+2026-12-06 17:20:12,530 WARNING sales_api_client retrying page=8 attempt=1 error="HTTP 500" sleep_s=0.5
+2026-12-06 17:20:13,123 INFO ingestion task done task="ingest_sales_api" extracted=1937 loaded=1937 rejected=0 api_calls=12 seconds=1.16
+[2026-12-06 17:20:13,126] {python.py:240} INFO - Done. Returned value was: {'loaded': 1937, 'rejected': 0}
+[2026-12-06T17:20:13.126-0800] {python.py:240} INFO - Done. Returned value was: {'loaded': 1937, 'rejected': 0}
+[2026-12-06T17:20:13.136-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:13.137-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=ingest_sales_api, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012013
+[2026-12-06T17:20:13.146-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_sales_api map_index=-1
+[2026-12-06T17:20:13.147-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_logistics map_index=-1
+[2026-12-06T17:20:13.147-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.ingest_logistics manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:13,170] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_logistics' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:13.170-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_logistics' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:13.170-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:13,226 INFO ingestion task done task="ingest_shipments" extracted=751 loaded=751 rejected=0 api_calls=0 seconds=0.05
+[2026-12-06 17:20:13,226] {python.py:240} INFO - Done. Returned value was: {'loaded': 751, 'rejected': 0}
+[2026-12-06T17:20:13.226-0800] {python.py:240} INFO - Done. Returned value was: {'loaded': 751, 'rejected': 0}
+[2026-12-06T17:20:13.234-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:13.234-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=ingest_logistics, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012013
+[2026-12-06T17:20:13.242-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_logistics map_index=-1
+[2026-12-06T17:20:13.242-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=ingest_crm map_index=-1
+[2026-12-06T17:20:13.242-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.ingest_crm manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:13,263] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_crm' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:13.263-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='ingest_crm' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:13.264-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:13,295 INFO ingestion task done task="ingest_crm" extracted=1302 loaded=1302 rejected=0 api_calls=0 seconds=0.03
+[2026-12-06 17:20:13,295] {python.py:240} INFO - Done. Returned value was: {'loaded': 1302, 'rejected': 0}
+[2026-12-06T17:20:13.295-0800] {python.py:240} INFO - Done. Returned value was: {'loaded': 1302, 'rejected': 0}
+[2026-12-06T17:20:13.303-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:13.304-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=ingest_crm, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012013
+[2026-12-06T17:20:13.311-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=ingest_crm map_index=-1
+[2026-12-06T17:20:13.323-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=finish_run map_index=-1
+[2026-12-06T17:20:13.323-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_ingestion.finish_run manual__2026-12-07T01:20:10+00:00 [scheduled]>
+[2026-12-06 17:20:13,340] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='finish_run' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:13.340-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_ingestion' AIRFLOW_CTX_TASK_ID='finish_run' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:20:10+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:20:10+00:00'
+[2026-12-06T17:20:13.340-0800] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-06 17:20:13,347] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-06T17:20:13.347-0800] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-06T17:20:13.353-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:13.353-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_ingestion, task_id=finish_run, run_id=manual__2026-12-07T01:20:10+00:00, execution_date=20261207T012010, start_date=, end_date=20261207T012013
+[2026-12-06T17:20:13.358-0800] {manager.py:96} WARNING - DatasetModel Dataset(uri='postgres://warehouse/retail_dw/raw', extra=None) not found
+[2026-12-06T17:20:13.366-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=finish_run map_index=-1
+[2026-12-06T17:20:13.368-0800] {dagrun.py:854} INFO - Marking run <DagRun retail_ingestion @ 2026-12-07 01:20:10+00:00: manual__2026-12-07T01:20:10+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-06T17:20:13.369-0800] {dagrun.py:905} INFO - DagRun Finished: dag_id=retail_ingestion, execution_date=2026-12-07 01:20:10+00:00, run_id=manual__2026-12-07T01:20:10+00:00, run_start_date=2026-12-07 01:20:10+00:00, run_end_date=2026-12-07 01:20:13.369177+00:00, run_duration=3.369177, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-05 02:00:00+00:00, data_interval_end=2026-12-06 02:00:00+00:00, dag_hash=None

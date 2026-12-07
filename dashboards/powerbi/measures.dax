@@ -1,0 +1,58 @@
+// ---------- Sales (fact_sales) ----------
+Net Revenue = CALCULATE ( SUM ( fact_sales[net_amount_usd] ), fact_sales[is_recognized_revenue] = TRUE () )
+Gross Sales = CALCULATE ( SUM ( fact_sales[gross_amount_usd] ), fact_sales[is_recognized_revenue] = TRUE () )
+Discounts = CALCULATE ( SUM ( fact_sales[discount_amount_usd] ), fact_sales[is_recognized_revenue] = TRUE () )
+COGS = CALCULATE ( SUM ( fact_sales[cost_amount_usd] ), fact_sales[is_recognized_revenue] = TRUE () )
+Gross Margin = [Net Revenue] - [COGS]
+Gross Margin % = DIVIDE ( [Gross Margin], [Net Revenue] )
+Orders = DISTINCTCOUNT ( fact_sales[order_id] )
+Revenue Orders = CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ), fact_sales[is_recognized_revenue] = TRUE () )
+Average Order Value = DIVIDE ( [Net Revenue], [Revenue Orders] )
+Units Sold = CALCULATE ( SUM ( fact_sales[quantity] ), fact_sales[is_recognized_revenue] = TRUE () )
+Returned Orders = CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ), fact_sales[order_status] = "returned" )
+Return Rate = DIVIDE ( [Returned Orders], [Orders] )
+Net Revenue PY = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+Net Revenue YoY % = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+
+// ---------- Inventory (fact_inventory: month-end snapshots, so never sum across dates) ----------
+Latest Snapshot Date =
+    CALCULATE ( MAX ( fact_inventory[snapshot_date] ), ALLSELECTED ( dim_date ) )
+Inventory Value =
+    VAR d = MAX ( fact_inventory[snapshot_date] )
+    RETURN CALCULATE ( SUM ( fact_inventory[inventory_value_usd] ), fact_inventory[snapshot_date] = d )
+Units On Hand =
+    VAR d = MAX ( fact_inventory[snapshot_date] )
+    RETURN CALCULATE ( SUM ( fact_inventory[qty_on_hand] ), fact_inventory[snapshot_date] = d )
+Below Reorder Point =
+    VAR d = MAX ( fact_inventory[snapshot_date] )
+    RETURN CALCULATE ( COUNTROWS ( fact_inventory ), fact_inventory[snapshot_date] = d, fact_inventory[is_below_reorder_point] = TRUE () )
+Stockouts =
+    VAR d = MAX ( fact_inventory[snapshot_date] )
+    RETURN CALCULATE ( COUNTROWS ( fact_inventory ), fact_inventory[snapshot_date] = d, fact_inventory[is_stockout] = TRUE () )
+
+// ---------- Purchasing (fact_purchase_orders) ----------
+PO Spend = SUM ( fact_purchase_orders[po_amount_usd] )
+Purchase Orders = COUNTROWS ( fact_purchase_orders )
+Supplier On-Time Rate =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[is_on_time] = TRUE () ),
+        CALCULATE ( COUNTROWS ( fact_purchase_orders ), NOT ISBLANK ( fact_purchase_orders[received_date] ) )
+    )
+Avg Supplier Lead Time (days) = AVERAGE ( fact_purchase_orders[actual_lead_time_days] )
+Fill Rate = DIVIDE ( SUM ( fact_purchase_orders[qty_received] ),
+    CALCULATE ( SUM ( fact_purchase_orders[qty_ordered] ), NOT ISBLANK ( fact_purchase_orders[received_date] ) ) )
+
+// ---------- Logistics (fact_shipments) ----------
+Shipments = COUNTROWS ( fact_shipments )
+Delivered Shipments = CALCULATE ( COUNTROWS ( fact_shipments ), NOT ISBLANK ( fact_shipments[delivered_at] ) )
+On-Time Delivery Rate = DIVIDE ( CALCULATE ( COUNTROWS ( fact_shipments ), fact_shipments[is_on_time] = TRUE () ), [Delivered Shipments] )
+Avg Transit Days = AVERAGE ( fact_shipments[transit_days] )
+Shipping Cost = SUM ( fact_shipments[shipping_cost_usd] )
+
+// ---------- Pipeline monitoring (reporting.rpt_pipeline_runs, reporting.rpt_dq_latest, quarantine.quarantine_summary) ----------
+Pipeline Runs = COUNTROWS ( rpt_pipeline_runs )
+Run Success Rate = DIVIDE ( CALCULATE ( COUNTROWS ( rpt_pipeline_runs ), rpt_pipeline_runs[status] = "success" ), [Pipeline Runs] )
+Records Loaded = SUM ( rpt_pipeline_runs[records_loaded] )
+DQ Checks Passed = CALCULATE ( COUNTROWS ( rpt_dq_latest ), rpt_dq_latest[status] = "pass" )
+DQ Errors = CALCULATE ( COUNTROWS ( rpt_dq_latest ), rpt_dq_latest[status] = "fail", rpt_dq_latest[severity] = "error" )
+Quarantined Records = SUM ( quarantine_summary[records] )

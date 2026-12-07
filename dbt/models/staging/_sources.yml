@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Append-only raw layer written by the Python ingestion code (SIMULATED source data).
+    schema: raw
+    loaded_at_field: _ingested_at
+    tables:
+      - name: sales_orders
+        description: One row per order document received from the sales API (every version is kept).
+      - name: crm_customers
+        description: Customer rows extracted incrementally from the CRM database (every version is kept).
+      - name: inventory_snapshots
+        description: Monthly warehouse inventory CSV exports, one row per CSV line.
+      - name: purchase_orders
+        description: ERP purchase order Excel exports (re-exported months load again, so versions repeat).
+      - name: suppliers
+        description: ERP supplier master Excel export.
+      - name: shipments
+        description: Carrier JSON shipment files, one row per shipment record.
+      - name: product_catalog
+        description: Product catalog CSV files.
+      - name: product_price_updates
+        description: Product price change Excel files (drive SCD2 versions of dim_product).
+  - name: ops
+    description: Pipeline bookkeeping tables written by ingestion, DQ and monitoring code.
+    schema: ops
+    tables:
+      - name: pipeline_runs
+      - name: task_runs
+      - name: dq_results
+      - name: quarantine
+      - name: ingestion_failures
+      - name: alerts
+      - name: source_health

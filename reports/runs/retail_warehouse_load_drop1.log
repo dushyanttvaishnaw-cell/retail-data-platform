@@ -1,0 +1,102 @@
+/home/claude/envs/af/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-06T17:19:27.498-0800] {dagbag.py:588} INFO - Filling up the DagBag from /home/claude/retail-data-platform/airflow/dags
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:14 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:15 UserWarning: The dataset URI postgres://warehouse/retail_dw/raw_validated is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:16 UserWarning: The dataset URI postgres://warehouse/retail_dw/staging is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:17 UserWarning: The dataset URI postgres://warehouse/retail_dw/marts is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+/home/claude/retail-data-platform/airflow/dags/retail_common.py:18 UserWarning: The dataset URI postgres://warehouse/retail_dw/reporting is not AIP-60 compliant: URI format postgres:// must contain database, schema, and table names. In Airflow 3, this will raise an exception.
+[2026-12-06T17:19:27.554-0800] {dag.py:4435} INFO - dagrun id: retail_warehouse_load
+[2026-12-06T17:19:27.562-0800] {dag.py:4451} INFO - created dagrun <DagRun retail_warehouse_load @ 2026-12-07 01:19:26+00:00: manual__2026-12-07T01:19:26+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-06T17:19:27.579-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=build_dimensions map_index=-1
+[2026-12-06T17:19:27.579-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_warehouse_load.build_dimensions manual__2026-12-07T01:19:26+00:00 [scheduled]>
+[2026-12-06 17:19:27,616] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_warehouse_load' AIRFLOW_CTX_TASK_ID='build_dimensions' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:26+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:26+00:00'
+[2026-12-06T17:19:27.616-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_warehouse_load' AIRFLOW_CTX_TASK_ID='build_dimensions' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:26+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:26+00:00'
+[2026-12-06T17:19:27.617-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:19:27,626 INFO dbt running /home/claude/envs/dbt/bin/dbt build --select dim_date dim_warehouse dim_supplier dim_customer dim_product --indirect-selection cautious --project-dir /home/claude/retail-data-platform/dbt
+2026-12-06 17:19:30,799 INFO dbt dbt finished in 3.17s (exit 0)
+01:19:30  21 of 28 START test not_null_dim_customer_customer_id .......................... [RUN]
+01:19:30  18 of 28 PASS unique_dim_supplier_supplier_id .................................. [PASS in 0.05s]
+01:19:30  22 of 28 START test not_null_dim_customer_customer_key ......................... [RUN]
+01:19:30  19 of 28 PASS unique_dim_supplier_supplier_key ................................. [PASS in 0.06s]
+01:19:30  23 of 28 START test scd2_no_overlap_dim_customer_customer_id ................... [RUN]
+01:19:30  21 of 28 PASS not_null_dim_customer_customer_id ................................ [PASS in 0.04s]
+01:19:30  24 of 28 START test unique_dim_customer_customer_key ........................... [RUN]
+01:19:30  20 of 28 PASS accepted_values_dim_customer_segment__Consumer__Small_Business__Corporate__Unknown  [PASS in 0.07s]
+01:19:30  25 of 28 START test not_null_dim_warehouse_warehouse_code ...................... [RUN]
+01:19:30  22 of 28 PASS not_null_dim_customer_customer_key ............................... [PASS in 0.07s]
+01:19:30  26 of 28 START test not_null_dim_warehouse_warehouse_key ....................... [RUN]
+01:19:30  24 of 28 PASS unique_dim_customer_customer_key ................................. [PASS in 0.06s]
+01:19:30  23 of 28 PASS scd2_no_overlap_dim_customer_customer_id ......................... [PASS in 0.08s]
+01:19:30  27 of 28 START test unique_dim_warehouse_warehouse_code ........................ [RUN]
+01:19:30  28 of 28 START test unique_dim_warehouse_warehouse_key ......................... [RUN]
+01:19:30  25 of 28 PASS not_null_dim_warehouse_warehouse_code ............................ [PASS in 0.05s]
+01:19:30  26 of 28 PASS not_null_dim_warehouse_warehouse_key ............................. [PASS in 0.05s]
+01:19:30  27 of 28 PASS unique_dim_warehouse_warehouse_code .............................. [PASS in 0.04s]
+01:19:30  28 of 28 PASS unique_dim_warehouse_warehouse_key ............................... [PASS in 0.03s]
+01:19:30  
+01:19:30  Finished running 5 table models, 23 data tests in 0 hours 0 minutes and 0.87 seconds (0.87s).
+01:19:30  
+01:19:30  Completed successfully
+01:19:30  
+01:19:30  Done. PASS=28 WARN=0 ERROR=0 SKIP=0 TOTAL=28
+[2026-12-06 17:19:30,805] {python.py:240} INFO - Done. Returned value was: 3.17
+[2026-12-06T17:19:30.805-0800] {python.py:240} INFO - Done. Returned value was: 3.17
+[2026-12-06T17:19:30.814-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:19:30.815-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_warehouse_load, task_id=build_dimensions, run_id=manual__2026-12-07T01:19:26+00:00, execution_date=20261207T011926, start_date=, end_date=20261207T011930
+[2026-12-06T17:19:30.824-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=build_dimensions map_index=-1
+[2026-12-06T17:19:30.833-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=build_facts map_index=-1
+[2026-12-06T17:19:30.834-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_warehouse_load.build_facts manual__2026-12-07T01:19:26+00:00 [scheduled]>
+[2026-12-06 17:19:30,850] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_warehouse_load' AIRFLOW_CTX_TASK_ID='build_facts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:26+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:26+00:00'
+[2026-12-06T17:19:30.850-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_warehouse_load' AIRFLOW_CTX_TASK_ID='build_facts' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:26+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:26+00:00'
+[2026-12-06T17:19:30.850-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:19:30,850 INFO dbt running /home/claude/envs/dbt/bin/dbt build --select marts quarantine --exclude dim_date dim_warehouse dim_supplier dim_customer dim_product --project-dir /home/claude/retail-data-platform/dbt
+2026-12-06 17:19:47,627 INFO dbt dbt finished in 16.78s (exit 0)
+01:19:37  36 of 42 PASS non_negative_fact_shipments_transit_days ......................... [PASS in 0.03s]
+01:19:37  37 of 42 PASS not_null_fact_shipments_order_id ................................. [PASS in 0.03s]
+01:19:37  38 of 42 START test not_null_fact_shipments_shipment_key ....................... [RUN]
+01:19:37  39 of 42 START test not_null_fact_shipments_tracking_number .................... [RUN]
+01:19:37  38 of 42 PASS not_null_fact_shipments_shipment_key ............................. [PASS in 0.03s]
+01:19:37  40 of 42 START test relationships_fact_shipments_order_id__order_id__ref_stg_sales_orders_  [RUN]
+01:19:37  39 of 42 PASS not_null_fact_shipments_tracking_number .......................... [PASS in 0.03s]
+01:19:37  41 of 42 START test unique_fact_shipments_shipment_key ......................... [RUN]
+01:19:37  40 of 42 PASS relationships_fact_shipments_order_id__order_id__ref_stg_sales_orders_  [PASS in 0.04s]
+01:19:37  42 of 42 START test unique_fact_shipments_tracking_number ...................... [RUN]
+01:19:37  41 of 42 PASS unique_fact_shipments_shipment_key ............................... [PASS in 0.03s]
+01:19:37  35 of 42 WARN 164 assert_no_shipped_orders_without_shipment .................... [WARN 164 in 0.12s]
+01:19:37  42 of 42 PASS unique_fact_shipments_tracking_number ............................ [PASS in 0.02s]
+01:19:47  22 of 42 PASS assert_sales_reconcile_to_source ................................. [PASS in 12.94s]
+01:19:47  
+01:19:47  Finished running 4 incremental models, 5 table models, 33 data tests in 0 hours 0 minutes and 14.51 seconds (14.51s).
+01:19:47  
+01:19:47  Completed with 1 warning:
+01:19:47  
+01:19:47  Warning in test assert_no_shipped_orders_without_shipment (tests/assert_no_shipped_orders_without_shipment.sql)
+01:19:47  Got 164 results, configured to warn if != 0
+01:19:47  
+01:19:47    compiled code at target/compiled/retail_dw/tests/assert_no_shipped_orders_without_shipment.sql
+01:19:47  
+01:19:47  Done. PASS=41 WARN=1 ERROR=0 SKIP=0 TOTAL=42
+[2026-12-06 17:19:47,637] {python.py:240} INFO - Done. Returned value was: 16.78
+[2026-12-06T17:19:47.637-0800] {python.py:240} INFO - Done. Returned value was: 16.78
+[2026-12-06T17:19:47.644-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:19:47.644-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_warehouse_load, task_id=build_facts, run_id=manual__2026-12-07T01:19:26+00:00, execution_date=20261207T011926, start_date=, end_date=20261207T011947
+[2026-12-06T17:19:47.650-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=build_facts map_index=-1
+[2026-12-06T17:19:47.658-0800] {dag.py:4396} INFO - [DAG TEST] starting task_id=data_quality map_index=-1
+[2026-12-06T17:19:47.658-0800] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: retail_warehouse_load.data_quality manual__2026-12-07T01:19:26+00:00 [scheduled]>
+[2026-12-06 17:19:47,671] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_warehouse_load' AIRFLOW_CTX_TASK_ID='data_quality' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:26+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:26+00:00'
+[2026-12-06T17:19:47.671-0800] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='retail_warehouse_load' AIRFLOW_CTX_TASK_ID='data_quality' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T01:19:26+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T01:19:26+00:00'
+[2026-12-06T17:19:47.671-0800] {taskinstance.py:732} INFO - ::endgroup::
+2026-12-06 17:20:00,576 INFO dq DQ done: {'checks': 23, 'passed': 17, 'failed_error': 0, 'failed_warn': 6}
+[2026-12-06 17:20:00,581] {python.py:240} INFO - Done. Returned value was: {'checks': 23, 'passed': 17, 'failed_error': 0, 'failed_warn': 6}
+[2026-12-06T17:20:00.581-0800] {python.py:240} INFO - Done. Returned value was: {'checks': 23, 'passed': 17, 'failed_error': 0, 'failed_warn': 6}
+[2026-12-06T17:20:00.592-0800] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T17:20:00.592-0800] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=retail_warehouse_load, task_id=data_quality, run_id=manual__2026-12-07T01:19:26+00:00, execution_date=20261207T011926, start_date=, end_date=20261207T012000
+[2026-12-06T17:20:00.599-0800] {manager.py:96} WARNING - DatasetModel Dataset(uri='postgres://warehouse/retail_dw/marts', extra=None) not found
+[2026-12-06T17:20:00.607-0800] {dag.py:4410} INFO - [DAG TEST] end task task_id=data_quality map_index=-1
+[2026-12-06T17:20:00.610-0800] {dagrun.py:854} INFO - Marking run <DagRun retail_warehouse_load @ 2026-12-07 01:19:26+00:00: manual__2026-12-07T01:19:26+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-06T17:20:00.610-0800] {dagrun.py:905} INFO - DagRun Finished: dag_id=retail_warehouse_load, execution_date=2026-12-07 01:19:26+00:00, run_id=manual__2026-12-07T01:19:26+00:00, run_start_date=2026-12-07 01:19:26+00:00, run_end_date=2026-12-07 01:20:00.610274+00:00, run_duration=34.610274, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-07 01:19:26+00:00, data_interval_end=2026-12-07 01:19:26+00:00, dag_hash=None

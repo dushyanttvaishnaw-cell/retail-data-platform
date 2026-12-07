@@ -1,0 +1,18 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5050
+Press CTRL+C to quit
+127.0.0.1 - - [06/Dec/2026 17:20:11] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:11] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=1&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:11] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=2&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:11] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=3&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:11] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=4&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:12] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=5&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:12] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=6&page_size=200 HTTP/1.1" 500 -
+127.0.0.1 - - [06/Dec/2026 17:20:12] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=6&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:12] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=7&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:12] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=8&page_size=200 HTTP/1.1" 500 -
+127.0.0.1 - - [06/Dec/2026 17:20:13] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=8&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:13] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=9&page_size=200 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 17:20:13] "GET /orders?updated_since=2026-05-31T23%3A28%3A43Z&page=10&page_size=200 HTTP/1.1" 200 -

@@ -1,0 +1,43 @@
+{
+ "carrier": "USPS",
+ "exported_at": "2025-01-28T23:00:00Z",
+ "date_format": "epoch",
+ "shipments": [
+  {
+   "tracking_number": "US1634442765",
+   "order_id": "SO-0016444",
+   "origin_warehouse": "WH05",
+   "shipped_at": 1737252248,
+   "promised_date": "2025-01-24",
+   "delivered_at": 1737450248,
+   "status": "delivered",
+   "destination": {
+    "city": "Dallas",
+    "state": "TX"
+   },
+   "cost": {
+    "amount": 23.08,
+    "currency": "USD"
+   },
+   "weight_kg": 17.75
+  },
+  {
+   "tracking_number": "US7574842471",
+   "order_id": "SO-0004948",
+   "origin_warehouse": "WH04",
+   "shipped_at": 1737933788,
+   "promised_date": "2025-01-28",
+   "delivered_at": 1738297388,
+   "status": "delivered",
+   "destination": {
+    "city": "San Diego",
+    "state": "CA"
+   },
+   "cost": {
+    "amount": 19.78,
+    "currency": "USD"
+   },
+   "weight_kg": 10.12
+  }
+ ]
+}

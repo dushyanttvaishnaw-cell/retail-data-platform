@@ -1,0 +1,4 @@
+snapshot_date,warehouse_code,sku,qty_on_hand,qty_reserved,reorder_point,unit_cost
+01/31/2025,WH02,BE-04402,431,2,25,19.37
+01/31/2025,WH02,HK-01706,339,10,80,42.33
+01/31/2025,WH02,OF-01956,177,8,60,22.77

@@ -1,0 +1,363 @@
+{
+  "generated_at": "2026-12-07T01:21:09+00:00",
+  "headline": {
+    "pipeline_runs": 10,
+    "success_rate_pct": 90.0,
+    "failed_runs": 1,
+    "records_loaded_total": 73811,
+    "records_rejected_total": 25,
+    "open_alerts": 1,
+    "sources_down": []
+  },
+  "runs": [
+    {
+      "run_id": "retail_ingestion__manual__2026-12-07T01:19:08+00:00",
+      "pipeline": "ingestion",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:19:09.669707-08:00",
+      "finished_at": "2026-12-06 17:19:13.327410-08:00",
+      "duration_s": "3.658",
+      "error": null
+    },
+    {
+      "run_id": "retail_validation__manual__2026-12-07T01:19:13+00:00",
+      "pipeline": "validation",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:19:15.162533-08:00",
+      "finished_at": "2026-12-06 17:19:17.782333-08:00",
+      "duration_s": "2.620",
+      "error": null
+    },
+    {
+      "run_id": "retail_transformation__manual__2026-12-07T01:19:18+00:00",
+      "pipeline": "transform",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:19:22.458235-08:00",
+      "finished_at": "2026-12-06 17:19:25.835212-08:00",
+      "duration_s": "3.377",
+      "error": null
+    },
+    {
+      "run_id": "retail_warehouse_load__manual__2026-12-07T01:19:26+00:00",
+      "pipeline": "warehouse_load",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:19:27.624184-08:00",
+      "finished_at": "2026-12-06 17:20:00.579889-08:00",
+      "duration_s": "32.956",
+      "error": null
+    },
+    {
+      "run_id": "retail_reporting_refresh__manual__2026-12-07T01:20:01+00:00",
+      "pipeline": "reporting",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:20:02.302126-08:00",
+      "finished_at": "2026-12-06 17:20:05.577494-08:00",
+      "duration_s": "3.275",
+      "error": null
+    },
+    {
+      "run_id": "ingestion__20261207T012007__c9feb0",
+      "pipeline": "ingestion",
+      "trigger_type": "manual",
+      "status": "failed",
+      "started_at": "2026-12-06 17:20:07.889648-08:00",
+      "finished_at": "2026-12-06 17:20:07.928417-08:00",
+      "duration_s": "0.039",
+      "error": "failed sources: ['sales_api']"
+    },
+    {
+      "run_id": "retail_ingestion__manual__2026-12-07T01:20:10+00:00",
+      "pipeline": "ingestion",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:20:11.134260-08:00",
+      "finished_at": "2026-12-06 17:20:13.345373-08:00",
+      "duration_s": "2.211",
+      "error": null
+    },
+    {
+      "run_id": "retail_validation__manual__2026-12-07T01:20:13+00:00",
+      "pipeline": "validation",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:20:15.256751-08:00",
+      "finished_at": "2026-12-06 17:20:17.335305-08:00",
+      "duration_s": "2.079",
+      "error": null
+    },
+    {
+      "run_id": "retail_transformation__manual__2026-12-07T01:20:17+00:00",
+      "pipeline": "transform",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:20:21.297077-08:00",
+      "finished_at": "2026-12-06 17:20:24.610903-08:00",
+      "duration_s": "3.314",
+      "error": null
+    },
+    {
+      "run_id": "retail_warehouse_load__manual__2026-12-07T01:20:24+00:00",
+      "pipeline": "warehouse_load",
+      "trigger_type": "airflow",
+      "status": "success",
+      "started_at": "2026-12-06 17:20:26.156720-08:00",
+      "finished_at": "2026-12-06 17:21:04.427099-08:00",
+      "duration_s": "38.270",
+      "error": null
+    },
+    {
+      "run_id": "retail_reporting_refresh__manual__2026-12-07T01:21:04+00:00",
+      "pipeline": "reporting",
+      "trigger_type": "airflow",
+      "status": "running",
+      "started_at": "2026-12-06 17:21:06.075764-08:00",
+      "finished_at": null,
+      "duration_s": null,
+      "error": null
+    }
+  ],
+  "ingestion_runs": [
+    {
+      "run_id": "retail_ingestion__manual__2026-12-07T01:19:08+00:00",
+      "status": "success",
+      "started_at": "2026-12-06 17:19:09.669707-08:00",
+      "duration_s": "3.658",
+      "extracted": 67185,
+      "loaded": 67160,
+      "rejected": 25,
+      "api_calls": 19,
+      "records_per_minute": "1396742"
+    },
+    {
+      "run_id": "retail_ingestion__manual__2026-12-07T01:20:10+00:00",
+      "status": "success",
+      "started_at": "2026-12-06 17:20:11.134260-08:00",
+      "duration_s": "2.211",
+      "extracted": 6651,
+      "loaded": 6651,
+      "rejected": 0,
+      "api_calls": 12,
+      "records_per_minute": "278868"
+    }
+  ],
+  "by_source": [
+    {
+      "source": "crm",
+      "task_runs": 2,
+      "failed": 0,
+      "loaded": 10840,
+      "rejected": 0,
+      "rejected_pct": "0.000",
+      "avg_seconds_when_loading": "0.072"
+    },
+    {
+      "source": "erp",
+      "task_runs": 2,
+      "failed": 0,
+      "loaded": 5960,
+      "rejected": 0,
+      "rejected_pct": "0.000",
+      "avg_seconds_when_loading": "0.468"
+    },
+    {
+      "source": "inventory",
+      "task_runs": 2,
+      "failed": 0,
+      "loaded": 20200,
+      "rejected": 0,
+      "rejected_pct": "0.000",
+      "avg_seconds_when_loading": "0.317"
+    },
+    {
+      "source": "logistics",
+      "task_runs": 2,
+      "failed": 0,
+      "loaded": 10382,
+      "rejected": 0,
+      "rejected_pct": "0.000",
+      "avg_seconds_when_loading": "0.198"
+    },
+    {
+      "source": "products",
+      "task_runs": 2,
+      "failed": 0,
+      "loaded": 5620,
+      "rejected": 0,
+      "rejected_pct": "0.000",
+      "avg_seconds_when_loading": "0.051"
+    },
+    {
+      "source": "sales_api",
+      "task_runs": 2,
+      "failed": 0,
+      "loaded": 20809,
+      "rejected": 25,
+      "rejected_pct": "0.120",
+      "avg_seconds_when_loading": "1.053"
+    }
+  ],
+  "failures": [
+    {
+      "source": "sales_api",
+      "stage": "extract",
+      "failures": 2,
+      "last_seen": "2026-12-06 17:20:12.528863-08:00",
+      "example_error": "HTTP 500"
+    }
+  ],
+  "source_health": [
+    {
+      "source": "crm",
+      "available": true,
+      "latency_ms": "5.5",
+      "checked_at": "2026-12-06 17:20:11.557587-08:00",
+      "detail": "ok"
+    },
+    {
+      "source": "erp",
+      "available": true,
+      "latency_ms": "2.3",
+      "checked_at": "2026-12-06 17:20:11.565094-08:00",
+      "detail": "{\"files\": 19}"
+    },
+    {
+      "source": "inventory",
+      "available": true,
+      "latency_ms": "2.9",
+      "checked_at": "2026-12-06 17:20:11.561879-08:00",
+      "detail": "{\"files\": 108}"
+    },
+    {
+      "source": "logistics",
+      "available": true,
+      "latency_ms": "2.5",
+      "checked_at": "2026-12-06 17:20:11.571709-08:00",
+      "detail": "{\"files\": 57}"
+    },
+    {
+      "source": "products",
+      "available": true,
+      "latency_ms": "2.2",
+      "checked_at": "2026-12-06 17:20:11.568259-08:00",
+      "detail": "{\"files\": 3}"
+    },
+    {
+      "source": "sales_api",
+      "available": true,
+      "latency_ms": "203.9",
+      "checked_at": "2026-12-06 17:20:11.550782-08:00",
+      "detail": "{\"documents\": 20834, \"status\": \"ok\"}"
+    }
+  ],
+  "freshness": [
+    {
+      "source": "erp",
+      "newest_source_record": null,
+      "last_ingested": "2026-12-06 17:20:11.828567-08:00"
+    },
+    {
+      "source": "crm",
+      "newest_source_record": "2026-08-25 01:53:26-07:00",
+      "last_ingested": "2026-12-06 17:20:13.285858-08:00"
+    },
+    {
+      "source": "inventory",
+      "newest_source_record": null,
+      "last_ingested": "2026-12-06 17:20:11.685341-08:00"
+    },
+    {
+      "source": "logistics",
+      "newest_source_record": null,
+      "last_ingested": "2026-12-06 17:20:13.220946-08:00"
+    },
+    {
+      "source": "sales_api",
+      "newest_source_record": "2026-06-30 16:27:52-07:00",
+      "last_ingested": "2026-12-06 17:20:13.080486-08:00"
+    }
+  ],
+  "dq_trend": [
+    {
+      "run_id": "retail_warehouse_load__manual__2026-12-07T01:19:26+00:00",
+      "checked_at": "2026-12-06 17:19:47.675285-08:00",
+      "checks": 23,
+      "passed": 17,
+      "errors": 0,
+      "warnings": 6
+    },
+    {
+      "run_id": "retail_warehouse_load__manual__2026-12-07T01:20:24+00:00",
+      "checked_at": "2026-12-06 17:20:49.103792-08:00",
+      "checks": 23,
+      "passed": 17,
+      "errors": 0,
+      "warnings": 6
+    }
+  ],
+  "alerts": [
+    {
+      "created_at": "2026-12-06 17:20:07.900687-08:00",
+      "run_id": "ingestion__20261207T012007__c9feb0",
+      "component": "source:sales_api",
+      "severity": "error",
+      "message": "source unavailable: ConnectionError: HTTPConnectionPool(host='localhost', port=5050): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f85512fac50>: Failed to establish a new connection: [Errno 111] Connection refused'))"
+    }
+  ],
+  "slowest_dbt_models": [
+    {
+      "task_name": "dbt:fact_shipments",
+      "avg_seconds": "1.576",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:fact_sales",
+      "avg_seconds": "1.180",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:q_inventory",
+      "avg_seconds": "0.957",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:stg_sales_orders",
+      "avg_seconds": "0.467",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:fact_inventory",
+      "avg_seconds": "0.451",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:stg_crm_customers",
+      "avg_seconds": "0.449",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:stg_inventory_snapshots",
+      "avg_seconds": "0.412",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:fact_purchase_orders",
+      "avg_seconds": "0.411",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:dim_customer",
+      "avg_seconds": "0.349",
+      "runs": 2
+    },
+    {
+      "task_name": "dbt:stg_product_catalog",
+      "avg_seconds": "0.288",
+      "runs": 2
+    }
+  ]
+}
